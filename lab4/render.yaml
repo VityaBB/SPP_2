@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tic-tac-toe-realtime
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+    # Сохранение партий между перезапусками/редеплоями на хостинге требует
+    # постоянного диска (доступен на платном плане, например plan: starter).
+    # Чтобы включить его:
+    # 1) поменяйте plan: free на plan: starter;
+    # 2) раскомментируйте блок disk и переменную DATA_FILE ниже.
+    #
+    # disk:
+    #   name: game-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    #
+    # envVars:
+    #   - key: DATA_FILE
+    #     value: /var/data/state.json

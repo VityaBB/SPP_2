@@ -213,6 +213,37 @@ npm start
 
 В Docker письма видны в MailHog: **http://localhost:8025**.
 
+### Отправка на реальную почту и в MailHog одновременно
+
+По умолчанию основным SMTP остаётся MailHog. Чтобы письма уходили
+получателю по-настоящему, задайте реальный SMTP в `.env`, а MailHog
+включите как зеркало:
+
+```dotenv
+# Основной SMTP — реальная почта
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=you@gmail.com
+SMTP_PASS=app-password
+MAIL_FROM=Список задач <you@gmail.com>
+
+# Копия каждого письма в MailHog
+MAIL_MIRROR_ENABLED=true
+MAIL_MIRROR_HOST=mailhog
+MAIL_MIRROR_PORT=1025
+```
+
+Затем пересоберите API: `docker compose up -d --build api`.
+При включённом зеркале в MailHog приходит копия с темой `[копия] …`,
+а получатель получает обычное письмо. Ошибка зеркала не ломает основную
+доставку — она только пишется в лог (`mail.mirror_failed`).
+
+Важно: копия письма восстановления содержит действующий ключ. Не
+публикуйте MailHog в интернет и выключайте зеркало вне отладки. Для
+реальной почты также нужен публичный `APP_ORIGIN` (ссылка в письме) и
+`COOKIE_SECURE=true` при работе по HTTPS.
+
 ## HTTP-семантика
 
 Успешные ответы:
@@ -460,6 +491,11 @@ Workflow находится в `lab3/.github/workflows/ci.yml`: на кажды�
 | `SMTP_SECURE` | `false` | TLS для SMTP |
 | `SMTP_USER` / `SMTP_PASS` | не заданы | Аутентификация SMTP |
 | `MAIL_FROM` | `Список задач <no-reply@lab3.local>` | Отправитель писем |
+| `MAIL_MIRROR_ENABLED` | `false` | Дублировать каждое письмо во второй SMTP |
+| `MAIL_MIRROR_HOST` | не задан | SMTP-сервер для копии (обычно `mailhog`) |
+| `MAIL_MIRROR_PORT` | `1025` | Порт SMTP для копии |
+| `MAIL_MIRROR_SECURE` | `false` | TLS для копии |
+| `MAIL_MIRROR_USER` / `MAIL_MIRROR_PASS` | не заданы | Аутентификация SMTP для копии |
 
 В Docker используются тома `lab3-data` и `lab3-uploads`, поэтому перезапуск
 контейнеров ЛР3 не удаляет данные и не затрагивает ЛР2.

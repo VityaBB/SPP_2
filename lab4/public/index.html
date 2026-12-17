@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Многопользовательские крестики-нолики в реальном времени">
+  <title>Крестики-нолики — онлайн</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow--a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--b" aria-hidden="true"></div>
+
+  <div id="connection-banner" class="conn-banner" role="status" aria-live="polite" hidden>
+    <span class="spinner spinner--sm" aria-hidden="true"></span>
+    <span id="connection-banner-text">Соединение потеряно. Переподключаемся…</span>
+  </div>
+
+  <main class="app">
+    <!-- ЛОББИ -->
+    <section id="view-lobby" class="view">
+      <header class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <span class="brand__mark brand__mark--x">X</span>
+          <span class="brand__mark brand__mark--o">O</span>
+        </div>
+        <h1 class="brand__title">Крестики-нолики</h1>
+        <p class="brand__subtitle">Многопользовательская игра в реальном времени</p>
+      </header>
+
+      <div class="panel lobby-panel">
+        <label class="field" for="input-name">
+          <span class="field__label">Ваше имя</span>
+          <input id="input-name" class="input" type="text" maxlength="20" placeholder="Например, Алекс" autocomplete="nickname" spellcheck="false">
+        </label>
+
+        <div class="lobby-actions">
+          <button id="btn-create" class="btn btn--primary btn--block" type="button">
+            <span class="btn__icon" aria-hidden="true">＋</span> Создать игру
+          </button>
+          <button id="btn-quick" class="btn btn--ghost btn--block" type="button">
+            Быстрая игра
+          </button>
+        </div>
+
+        <div class="divider"><span>или войти по коду</span></div>
+
+        <form id="form-join" class="join-row" autocomplete="off" novalidate>
+          <input id="input-code" class="input input--code" type="text" maxlength="5" placeholder="КОД" aria-label="Код комнаты" spellcheck="false" autocapitalize="characters">
+          <button id="btn-join" class="btn btn--secondary" type="submit">Войти</button>
+        </form>
+
+        <p id="invite-hint" class="invite-hint" hidden></p>
+      </div>
+
+      <ul class="features">
+        <li>Мгновенная синхронизация через WebSocket</li>
+        <li>Партия сохраняется при перезапуске сервера</li>
+        <li>Конфликты одновременных ходов решает сервер</li>
+        <li>Переподключение возвращает в игру</li>
+      </ul>
+    </section>
+
+    <!-- ИГРА -->
+    <section id="view-game" class="view" hidden>
+      <header class="game-top">
+        <div class="room-info">
+          <span class="room-info__label">Комната</span>
+          <button id="btn-copy-code" class="room-code" type="button" title="Скопировать код комнаты">•••••</button>
+        </div>
+        <div class="game-top__actions">
+          <button id="btn-invite" class="btn btn--small btn--ghost" type="button">Пригласить</button>
+          <button id="btn-leave" class="btn btn--small btn--danger-ghost" type="button">Выйти</button>
+        </div>
+      </header>
+
+      <div class="players">
+        <div id="player-x" class="player player--x">
+          <div class="player__mark" aria-hidden="true">X</div>
+          <div class="player__info">
+            <div class="player__name-row">
+              <span class="player__name">—</span>
+              <span class="player__you" hidden>вы</span>
+            </div>
+            <div class="player__status">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="player__status-text">—</span>
+            </div>
+          </div>
+          <div class="player__score" title="Победы">0</div>
+        </div>
+
+        <div id="player-o" class="player player--o">
+          <div class="player__mark" aria-hidden="true">O</div>
+          <div class="player__info">
+            <div class="player__name-row">
+              <span class="player__name">—</span>
+              <span class="player__you" hidden>вы</span>
+            </div>
+            <div class="player__status">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="player__status-text">—</span>
+            </div>
+          </div>
+          <div class="player__score" title="Победы">0</div>
+        </div>
+      </div>
+
+      <div class="status-bar" id="status-bar">
+        <p id="status-text" class="status-bar__text">—</p>
+        <p id="status-sub" class="status-bar__sub"></p>
+      </div>
+
+      <div id="game-actions" class="game-actions" hidden>
+        <button id="btn-rematch" class="btn btn--primary" type="button">Сыграть ещё</button>
+      </div>
+
+      <div class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="Игровое поле"></div>
+
+        <div id="waiting-overlay" class="board-overlay" hidden>
+          <div class="spinner spinner--lg" aria-hidden="true"></div>
+          <p class="board-overlay__title">Ожидаем соперника</p>
+          <p class="board-overlay__sub">Отправьте другу код комнаты или ссылку-приглашение</p>
+          <button id="btn-copy-link" class="btn btn--small btn--primary" type="button">Скопировать ссылку</button>
+        </div>
+      </div>
+
+      <p class="scores-note">Счёт сохраняется между раундами · первый ход по очереди</p>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

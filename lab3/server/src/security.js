@@ -2,8 +2,7 @@
 
 const crypto = require('node:crypto');
 
-// Параметры scrypt подобраны так, чтобы одна проверка занимала десятки миллисекунд,
-// но при этом не блокировала сервер на секунды.
+
 const SCRYPT_N = 16384;
 const SCRYPT_R = 8;
 const SCRYPT_P = 1;

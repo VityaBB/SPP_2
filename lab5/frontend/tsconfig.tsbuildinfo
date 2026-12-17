@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/apollo.ts","./src/format.ts","./src/graphql.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/bookdetail.tsx","./src/components/catalogtab.tsx","./src/components/cover.tsx","./src/components/querybuildertab.tsx","./src/components/systemtab.tsx"],"version":"5.9.3"}

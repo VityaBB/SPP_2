@@ -14,9 +14,18 @@ services:
       APP_ORIGIN: "http://localhost:${WEB_PORT:-3000}"
       COOKIE_SECURE: "false"
       SEED_DEMO_USERS: "true"
-      SMTP_HOST: mailhog
-      SMTP_PORT: "1025"
-      MAIL_FROM: "Список задач <no-reply@lab3.local>"
+      SMTP_HOST: ${SMTP_HOST:-mailhog}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-Список задач <no-reply@lab3.local>}
+      MAIL_MIRROR_ENABLED: ${MAIL_MIRROR_ENABLED:-false}
+      MAIL_MIRROR_HOST: ${MAIL_MIRROR_HOST:-mailhog}
+      MAIL_MIRROR_PORT: ${MAIL_MIRROR_PORT:-1025}
+      MAIL_MIRROR_SECURE: ${MAIL_MIRROR_SECURE:-false}
+      MAIL_MIRROR_USER: ${MAIL_MIRROR_USER:-}
+      MAIL_MIRROR_PASS: ${MAIL_MIRROR_PASS:-}
       LOG_LEVEL: "info"
     volumes:
       - lab3-data:/app/data

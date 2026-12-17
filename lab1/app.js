@@ -22,7 +22,7 @@ function writeTasks(tasks) {
   fs.writeFileSync(DATA_FILE, JSON.stringify(tasks, null, 2));
 }
 
-// ---------- Multer (загрузка файлов) ----------
+// ---------- Загрузка файлов ----------
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOAD_DIR),
   filename: (req, file, cb) => {
@@ -30,9 +30,9 @@ const storage = multer.diskStorage({
     cb(null, unique + '-' + file.originalname);
   }
 });
+
 const upload = multer({ storage });
 
-// ---------- Настройка EJS ----------
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
@@ -43,7 +43,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // ---------- Маршруты ----------
 
-// Главная — список задач с фильтром
+// Главная/список задач с фильтром
 app.get('/', (req, res) => {
   const filter = req.query.status || 'all';
   let tasks = readTasks();

@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ЛР3 — материалы к защите</title>
+<style>
+  @page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "PT Sans", Arial, sans-serif;
+    font-size: 10pt; line-height: 1.45; color: #202634; background: #fff;
+  }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin: 0 0 3pt; }
+  strong { color: #121a2b; }
+  small { font-size: 8.8pt; color: #5d677a; }
+  h1, h2, h3, h4 { color: #122a4f; line-height: 1.22; page-break-after: avoid; }
+  h1 { font-size: 19pt; margin: 0 0 5pt; letter-spacing: -0.2pt; }
+  h2 { font-size: 13.2pt; margin: 14pt 0 5pt; padding-bottom: 3pt; border-bottom: 1.2pt solid #d8e1ef; }
+  h3 { font-size: 11.2pt; margin: 11pt 0 4pt; color: #173a68; }
+  h4 { font-size: 10.4pt; margin: 9pt 0 3pt; color: #233f66; }
+  .section { margin-top: 20pt; }
+  .section.br { page-break-before: always; margin-top: 0; }
+  .section-head { display: flex; align-items: center; gap: 10pt; margin-bottom: 8pt; border-bottom: 2.2pt solid #173a68; padding-bottom: 6pt; }
+  .section-num { flex: 0 0 auto; min-width: 27pt; height: 27pt; padding: 3pt 5pt; border-radius: 5pt; background: #173a68; color: #fff; font-size: 12.5pt; font-weight: 700; text-align: center; line-height: 20pt; }
+  .section-head h1 { margin: 0; font-size: 17pt; }
+  .section-start { break-inside: avoid; page-break-inside: avoid; break-after: avoid; page-break-after: avoid; }
+  .lead { font-size: 10.8pt; color: #39465c; margin-bottom: 8pt; }
+  .muted { color: #5d677a; }
+  .cover { min-height: 246mm; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; }
+  .cover-top { padding-top: 10mm; }
+  .cover-kicker { display: inline-block; padding: 5pt 10pt; border-radius: 20pt; background: #e8f0fb; color: #1b4b86; font-size: 9.2pt; font-weight: 700; letter-spacing: .8pt; text-transform: uppercase; }
+  .cover h1 { font-size: 32pt; line-height: 1.12; margin: 16pt 0 10pt; color: #102a52; }
+  .cover-sub { font-size: 15pt; line-height: 1.35; color: #2f4b73; max-width: 150mm; }
+  .cover-line { width: 46mm; height: 4pt; background: #1f9d72; border-radius: 2pt; margin: 16pt 0; }
+  .cover-note { font-size: 10.2pt; color: #536079; max-width: 150mm; }
+  .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 18pt; border-top: 1pt solid #d5deeb; padding-top: 10pt; font-size: 9.4pt; color: #43516a; }
+  .cover-meta b { display: block; color: #173a68; font-size: 10pt; }
+  .cover-bottom { font-size: 9pt; color: #748097; border-top: 1pt solid #e2e8f1; padding-top: 7pt; }
+  .toc { margin-top: 6pt; }
+  .toc a { color: #1d3458; text-decoration: none; }
+  .toc-row { display: flex; align-items: baseline; gap: 8pt; padding: 4.2pt 0; border-bottom: 1px dotted #d5deeb; }
+  .toc-num { flex: 0 0 22pt; color: #1f9d72; font-weight: 700; }
+  .toc-title { flex: 1 1 auto; }
+  .toc-desc { flex: 0 0 66mm; text-align: right; color: #75819a; font-size: 8.9pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 14pt; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7pt 10pt; }
+  .card { border: 1pt solid #d9e2ef; border-radius: 6pt; padding: 8pt 10pt; background: #f8fafd; page-break-inside: avoid; }
+  .card h4 { margin-top: 0; }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .callout { border-left: 4pt solid #2a6fbb; background: #eff5fc; border-radius: 0 5pt 5pt 0; padding: 7pt 10pt; margin: 8pt 0; page-break-inside: avoid; }
+  .callout.ok { border-left-color: #1f9d72; background: #eefaf5; }
+  .callout.warn { border-left-color: #d9822b; background: #fff7ec; }
+  .callout.danger { border-left-color: #c0392b; background: #fdf0ee; }
+  .callout p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; padding: 1.5pt 6pt; border-radius: 4pt; background: #e8f0fb; color: #1b4b86; font-size: 8.5pt; font-weight: 600; }
+  .tag.green { background: #e2f6e9; color: #176b3c; }
+  .tag.orange { background: #fff0da; color: #8a4b07; }
+  .tag.red { background: #fde5e1; color: #9a2d20; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 9.1pt; }
+  code { background: #eef2f7; padding: 1pt 3pt; border-radius: 3pt; color: #173a68; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.7pt; line-height: 1.42; background: #10233f; color: #e8eef8; padding: 8pt 10pt; border-radius: 5pt; white-space: pre-wrap; word-break: break-word; margin: 7pt 0; page-break-inside: avoid; }
+  pre .c { color: #8fb4df; }
+  pre .g { color: #8fe0b8; }
+  pre .y { color: #ffd48a; }
+  table { width: 100%; border-collapse: collapse; margin: 7pt 0 10pt; font-size: 9.3pt; }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th { background: #173a68; color: #fff; text-align: left; padding: 4.5pt 6pt; font-weight: 600; border: 1pt solid #173a68; }
+  td { padding: 4.2pt 6pt; border: 1pt solid #d8e1ef; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f7f9fc; }
+  .table-compact { font-size: 8.8pt; }
+  .table-compact td, .table-compact th { padding: 3.2pt 4.5pt; }
+  .kv { display: grid; grid-template-columns: 44mm 1fr; gap: 3pt 10pt; margin: 6pt 0 9pt; }
+  .kv dt { color: #56627a; }
+  .kv dd { margin: 0; }
+  .flow { display: flex; align-items: stretch; gap: 6pt; margin: 9pt 0; page-break-inside: avoid; }
+  .flow-box { flex: 1 1 0; border: 1.2pt solid #b9c9de; border-radius: 5pt; padding: 6pt 7pt; background: #f7fafd; text-align: center; font-size: 8.8pt; }
+  .flow-box b { display: block; color: #173a68; font-size: 9.4pt; margin-bottom: 2pt; }
+  .flow-arrow { flex: 0 0 14pt; align-self: center; text-align: center; color: #2a6fbb; font-size: 14pt; font-weight: 700; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li { position: relative; padding-left: 25pt; margin-bottom: 6pt; page-break-inside: avoid; }
+  .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0.5pt; width: 16pt; height: 16pt; border-radius: 50%; background: #1f9d72; color: #fff; font-size: 8.5pt; font-weight: 700; text-align: center; line-height: 16pt; }
+  .qa { border: 1pt solid #d9e2ef; border-radius: 5pt; padding: 7pt 9pt; margin-bottom: 7pt; page-break-inside: avoid; background: #fbfcfe; }
+  .qa .q { font-weight: 700; color: #173a68; margin-bottom: 3pt; }
+  .qa .a { margin: 0; color: #303c50; }
+  .check { list-style: none; padding-left: 0; }
+  .check li { position: relative; padding-left: 19pt; margin-bottom: 5.5pt; page-break-inside: avoid; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 2.5pt; width: 9pt; height: 9pt; border: 1.2pt solid #2a6fbb; border-radius: 2pt; background: #fff; }
+  .check b { color: #173a68; }
+  .footer-note { margin-top: 14pt; padding-top: 7pt; border-top: 1pt solid #d8e1ef; font-size: 8.6pt; color: #75819a; }
+  .nowrap { white-space: nowrap; }
+  .center { text-align: center; }
+  .small-table { font-size: 8.6pt; }
+  .small-table td, .small-table th { padding: 3pt 4pt; }
+  .pagebreak { page-break-before: always; }
+  .nobreak { page-break-inside: avoid; }
+  .two-col-list { columns: 2; column-gap: 18pt; }
+  .two-col-list li { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ==================== ОБЛОЖКА ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <span class="cover-kicker">Лабораторная работа №3</span>
+    <h1>Аутентификация,<br>роли и защита REST&nbsp;API</h1>
+    <div class="cover-line"></div>
+    <div class="cover-sub">Материалы к защите: как устроено приложение, почему решения работают именно так и как запустить проект</div>
+    <p class="cover-note">Учебный проект «Список задач»: Node.js + Express, SQLite, SPA на чистом JavaScript, Docker Compose и MailHog. Документ описывает фактическую реализацию в каталоге <span class="mono">lab3</span>.</p>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Тема</b>Модель доступа минимум с тремя ролями на основе временных ключей</div>
+      <div><b>Дополнительно</b>Защита от подбора, контроль подключений, восстановление по email, единый формат ошибок</div>
+      <div><b>Стек</b>Node.js 22, Express 4, better-sqlite3, Multer, Nodemailer, nginx, Docker</div>
+      <div><b>Проверки</b>32 интеграционных теста, ESLint, синтаксическая проверка клиента, CI</div>
+    </div>
+    <div class="cover-bottom">Документ подготовлен для устного ответа и демонстрации. В конце — пошаговая инструкция запуска, проверки API и устранения типовых проблем.</div>
+  </div>
+</div>
+
+<!-- ==================== СОДЕРЖАНИЕ ==================== -->
+<div>
+  <h1>Содержание</h1>
+  <p class="lead">Сначала — как всё устроено и почему, затем — вероятные вопросы и демонстрация, в конце — запуск.</p>
+  <div class="toc">
+    <div class="toc-row"><span class="toc-num">1</span><span class="toc-title">Задание и результат</span><span class="toc-desc">требования, что сделано, границы</span></div>
+    <div class="toc-row"><span class="toc-num">2</span><span class="toc-title">Архитектура приложения</span><span class="toc-desc">контейнеры, поток запроса, конфигурация</span></div>
+    <div class="toc-row"><span class="toc-num">3</span><span class="toc-title">Модель данных</span><span class="toc-desc">таблицы, связи, индексы, транзакции</span></div>
+    <div class="toc-row"><span class="toc-num">4</span><span class="toc-title">Пароли и регистрация</span><span class="toc-desc">scrypt, политика паролей, роль user</span></div>
+    <div class="toc-row"><span class="toc-num">5</span><span class="toc-title">Временные ключи и refresh</span><span class="toc-desc">access, refresh, ротация, reuse detection</span></div>
+    <div class="toc-row"><span class="toc-num">6</span><span class="toc-title">Ролевая модель</span><span class="toc-desc">admin, manager, user; проверки ресурсов</span></div>
+    <div class="toc-row"><span class="toc-num">7</span><span class="toc-title">Защита от подбора</span><span class="toc-desc">блокировка аккаунта, IP-лимиты, тайминг</span></div>
+    <div class="toc-row"><span class="toc-num">8</span><span class="toc-title">Сессии и контроль подключений</span><span class="toc-desc">API сессий, отзыв, администратор</span></div>
+    <div class="toc-row"><span class="toc-num">9</span><span class="toc-title">Восстановление пароля</span><span class="toc-desc">одноразовый ключ, MailHog, нейтральный ответ</span></div>
+    <div class="toc-row"><span class="toc-num">10</span><span class="toc-title">HTTP-семантика и ошибки</span><span class="toc-desc">problem+json, коды, заголовки, CSRF</span></div>
+    <div class="toc-row"><span class="toc-num">11</span><span class="toc-title">Валидация входных данных</span><span class="toc-desc">allowlist, типы, 422, нормализация</span></div>
+    <div class="toc-row"><span class="toc-num">12</span><span class="toc-title">Задачи и файлы</span><span class="toc-desc">права, MIME, размер, безопасные имена</span></div>
+    <div class="toc-row"><span class="toc-num">13</span><span class="toc-title">Аудит и логирование</span><span class="toc-desc">audit_log, JSON-логи, requestId, редакция</span></div>
+    <div class="toc-row"><span class="toc-num">14</span><span class="toc-title">Клиентское SPA</span><span class="toc-desc">hash-маршруты, память, авто-refresh</span></div>
+    <div class="toc-row"><span class="toc-num">15</span><span class="toc-title">Тесты и CI</span><span class="toc-desc">32 теста, что именно проверяется</span></div>
+    <div class="toc-row"><span class="toc-num">16</span><span class="toc-title">Вероятные вопросы на защите</span><span class="toc-desc">короткие ответы с обоснованием</span></div>
+    <div class="toc-row"><span class="toc-num">17</span><span class="toc-title">Чек-лист демонстрации</span><span class="toc-desc">что показать и что должно получиться</span></div>
+    <div class="toc-row"><span class="toc-num">18</span><span class="toc-title">Инструкция по запуску</span><span class="toc-desc">Docker, локально, тесты, сброс, ошибки</span></div>
+  </div>
+  <div class="callout" style="margin-top:14pt">
+    <p><strong>Как пользоваться документом.</strong> Разделы 1–15 — объяснение реализации. Раздел 16 — готовые ответы на вопросы. Раздел 17 — сценарий показа. Раздел 18 можно открыть отдельно непосредственно перед запуском.</p>
+  </div>
+</div>
+
+<!-- ==================== 1 ==================== -->
+<div class="section br">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">1</span><h1>Задание и результат</h1></div>
+    <p class="lead">ЛР3 продолжает ЛР2: приложение «Список задач» остаётся прежним по назначению, но у него появляются аутентификация, роли, защита API и полноценный жизненный цикл сессии.</p>
+  </div>
+
+  <h2>1.1. Что требовалось</h2>
+  <table>
+    <thead><tr><th style="width:48%">Требование</th><th>Как выполнено в проекте</th></tr></thead>
+    <tbody>
+      <tr><td>Модель доступа минимум с тремя ролями</td><td><code>admin</code>, <code>manager</code>, <code>user</code>. Права проверяются и на маршруте, и на конкретном ресурсе.</td></tr>
+      <tr><td>Временные ключи доступа</td><td>Access-ключ на 15 минут, refresh-ключ на 7 дней, серверные сессии, хранение только SHA-256-хешей.</td></tr>
+      <tr><td>Защита от подбора учётных данных</td><td>Блокировка аккаунта после 5 ошибок за 15 минут на 15 минут; IP-лимиты; одинаковый ответ для неверного пароля и неизвестного email.</td></tr>
+      <tr><td>Контроль активных подключений</td><td>Серверные API списка и отзыва сессий; администратор завершает все сеансы пользователя из раздела «Пользователи».</td></tr>
+      <tr><td>Восстановление доступа по email</td><td>Одноразовый хешированный ключ на 30 минут, письмо через SMTP/MailHog, отзыв всех сессий после смены пароля.</td></tr>
+      <tr><td>Корректная HTTP-семантика и ошибки</td><td><code>application/problem+json</code>, корректные коды 200/201/202/204/400/401/403/404/405/409/413/415/422/429/500, заголовки <code>Allow</code>, <code>Retry-After</code>, <code>WWW-Authenticate</code>.</td></tr>
+      <tr><td>Валидация и структурированное логирование</td><td>Строгая проверка всех входных данных, аудит действий, JSON-логи с <code>requestId</code> и редактированием секретов.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>1.2. Что реально реализовано</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Аутентификация</h4>
+      <ul>
+        <li>вход по email и паролю;</li>
+        <li>публичная регистрация с ролью <code>user</code> и авто-входом;</li>
+        <li>refresh-ротация и обнаружение повторного использования;</li>
+        <li>выход, смена пароля, восстановление по email.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Авторизация</h4>
+      <ul>
+        <li>три роли и разграничение задач;</li>
+        <li>пользователь видит только свои задачи;</li>
+        <li>менеджер и администратор видят все;</li>
+        <li>административные разделы только для <code>admin</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Защита</h4>
+      <ul>
+        <li>scrypt с солью и <code>timingSafeEqual</code>;</li>
+        <li>блокировка аккаунта и лимиты по IP;</li>
+        <li>проверка <code>Origin</code> для изменяющих запросов;</li>
+        <li>security-заголовки, <code>no-store</code> для API.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Наблюдаемость</h4>
+      <ul>
+        <li>журнал аудита в SQLite;</li>
+        <li>структурированные JSON-логи;</li>
+        <li><code>X-Request-ID</code> в ответе и ошибке;</li>
+        <li>редактирование паролей и токенов в логах.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>1.3. Границы решения</h2>
+  <p>Клиент ЛР3 использует дизайн ЛР2. По требованию пользователя из интерфейса убран отдельный раздел «Подключения»: в верхнем меню остались «Задачи», «Пользователи» и «Журнал». При этом <strong>серверная функциональность контроля подключений сохранена полностью</strong>: доступны <code>GET /api/auth/sessions</code>, <code>DELETE /api/auth/sessions</code>, <code>DELETE /api/auth/sessions/:id</code>, <code>GET /api/sessions</code> и <code>DELETE /api/users/:id/sessions</code>. Администратор завершает сеансы конкретного пользователя кнопкой в разделе «Пользователи».</p>
+  <div class="callout warn">
+    <p><strong>Как отвечать на вопрос «где в интерфейсе подключения».</strong> Раздел управления сессиями вынесен на уровень API, чтобы не дублировать административные действия в клиенте. Требование контроля подключений выполнено: сессии хранятся на сервере, перечисляются, отзываются, а администратор может принудительно завершить все сеансы пользователя. Это можно показать через API и через кнопку в «Пользователях».</p>
+  </div>
+
+  <h2>1.4. Структура проекта</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:34%">Путь</th><th>Назначение</th></tr></thead>
+    <tbody>
+      <tr><td><code>server/src/app.js</code></td><td>сборка Express-приложения, middleware, маршруты, единый обработчик ошибок, запуск сервера</td></tr>
+      <tr><td><code>server/src/config.js</code></td><td>чтение и проверка переменных окружения, TTL, лимиты, SMTP, cookie</td></tr>
+      <tr><td><code>server/src/db.js</code></td><td>SQLite-схема, PRAGMA, сериализация задач и файлов</td></tr>
+      <tr><td><code>server/src/security.js</code></td><td>scrypt, проверка пароля, генерация и хеширование токенов</td></tr>
+      <tr><td><code>server/src/routes/</code></td><td><code>auth</code>, <code>tasks</code>, <code>users</code>, <code>sessions</code>, <code>audit</code></td></tr>
+      <tr><td><code>server/src/services/</code></td><td>пользователи, сессии, сброс пароля, почта, аудит</td></tr>
+      <tr><td><code>server/src/middleware/</code></td><td>аутентификация, роли, rate limit, content-type, request-id, 405</td></tr>
+      <tr><td><code>server/test/</code></td><td>32 интеграционных теста на <code>node:test</code> и <code>supertest</code></td></tr>
+      <tr><td><code>client/public/</code></td><td>SPA: <code>index.html</code>, <code>app.js</code>, <code>styles.css</code></td></tr>
+      <tr><td><code>docker-compose.yml</code></td><td>три сервиса: <code>api</code>, <code>web</code>, <code>mailhog</code>; два volume</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 2 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">2</span><h1>Архитектура приложения</h1></div>
+    <p class="lead">Приложение разделено на три независимых контейнера. Браузер общается только с nginx, nginx раздаёт статику и проксирует <code>/api</code> в Node.js. SQLite и загруженные файлы лежат в Docker-volume.</p>
+  </div>
+
+  <h2>2.1. Компоненты</h2>
+  <table>
+    <thead><tr><th style="width:20%">Сервис</th><th style="width:25%">Технология</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td><code>lab3-web</code></td><td>nginx + статические файлы</td><td>Отдаёт SPA, проксирует <code>/api/</code> в <code>lab3-api</code>, слушает порт 80 внутри контейнера.</td></tr>
+      <tr><td><code>lab3-api</code></td><td>Node.js 22 + Express 4</td><td>REST API, аутентификация, RBAC, задачи, файлы, пользователи, аудит, восстановление пароля.</td></tr>
+      <tr><td><code>lab3-mailhog</code></td><td>MailHog</td><td>SMTP-приёмник для учебных писем и веб-интерфейс просмотра на порту 8025.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="flow">
+    <div class="flow-box"><b>Браузер</b>SPA<br><span class="muted">access в памяти</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>nginx</b>:3000 → :80<br><span class="muted">статика + proxy /api</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>Express API</b>:3000<br><span class="muted">RBAC, сессии, файлы</span></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>SQLite</b><br><span class="muted">/app/data/lab3.sqlite</span></div>
+  </div>
+
+  <h2>2.2. Путь запроса</h2>
+  <ol class="steps">
+    <li>Браузер загружает <code>index.html</code>, <code>styles.css</code> и <code>app.js</code> с nginx. Это обычная статика, без серверного рендеринга.</li>
+    <li>SPA разбирает hash-маршрут (<code>#/tasks</code>, <code>#/users</code> и т.д.) и при необходимости запрашивает данные через <code>fetch</code>.</li>
+    <li>nginx по префиксу <code>/api/</code> проксирует запрос в контейнер <code>api</code>. Заголовок <code>Authorization: Bearer …</code> и cookie проходят без изменений.</li>
+    <li>Express применяет общие middleware: <code>requestContext</code> (requestId и access-log), security-заголовки, проверку <code>Origin</code>, общий rate limit, JSON-парсер.</li>
+    <li>Маршрут вызывает <code>authenticate</code>, затем <code>requireRole</code> или проверку владельца ресурса, после чего работает с SQLite через подготовленные запросы.</li>
+    <li>Ошибка приводится к <code>HttpError</code> и отправляется как <code>application/problem+json</code>; успешный ответ — JSON с корректным кодом и заголовками.</li>
+  </ol>
+
+  <h2>2.3. Конфигурация</h2>
+  <p>Все параметры читаются из окружения в <code>config.js</code>. Числовые значения проверяются на целочисленность и диапазон: при ошибке приложение не стартует молча, а падает с понятным сообщением. Это защищает от опечаток вроде <code>PORT=abc</code>.</p>
+  <table class="table-compact">
+    <thead><tr><th style="width:30%">Переменная</th><th style="width:18%">По умолчанию</th><th>Смысл</th></tr></thead>
+    <tbody>
+      <tr><td><code>ACCESS_TOKEN_TTL_MS</code></td><td>900000 (15 мин)</td><td>время жизни access-ключа</td></tr>
+      <tr><td><code>REFRESH_TOKEN_TTL_MS</code></td><td>604800000 (7 дней)</td><td>время жизни refresh-ключа и сессии</td></tr>
+      <tr><td><code>RESET_TOKEN_TTL_MS</code></td><td>1800000 (30 мин)</td><td>время жизни ссылки восстановления</td></tr>
+      <tr><td><code>LOGIN_MAX_ATTEMPTS</code></td><td>5</td><td>ошибок до блокировки аккаунта</td></tr>
+      <tr><td><code>LOGIN_WINDOW_MS</code></td><td>900000 (15 мин)</td><td>окно подсчёта ошибок</td></tr>
+      <tr><td><code>LOGIN_LOCK_MS</code></td><td>900000 (15 мин)</td><td>длительность блокировки</td></tr>
+      <tr><td><code>RATE_LIMIT_MAX</code></td><td>300 / мин</td><td>общий лимит запросов к API с одного IP</td></tr>
+      <tr><td><code>LOGIN_RATE_MAX</code></td><td>10 / 10 мин</td><td>лимит запросов входа с одного IP</td></tr>
+      <tr><td><code>REGISTER_RATE_MAX</code></td><td>5 / час</td><td>лимит регистраций с одного IP</td></tr>
+      <tr><td><code>MAIL_RATE_MAX</code></td><td>10 / час</td><td>лимит восстановлений и сбросов с одного IP</td></tr>
+      <tr><td><code>MAX_FILE_SIZE</code></td><td>10485760</td><td>максимальный размер файла, 10 МБ</td></tr>
+      <tr><td><code>MAX_JSON_BODY</code></td><td>100kb</td><td>максимальный размер JSON-тела</td></tr>
+      <tr><td><code>COOKIE_SECURE</code></td><td>true в production</td><td>флаг <code>Secure</code> у refresh-cookie</td></tr>
+      <tr><td><code>APP_ORIGIN</code></td><td>http://localhost:3000</td><td>доверенный origin для ссылок и проверки CSRF</td></tr>
+      <tr><td><code>SEED_DEMO_USERS</code></td><td>true</td><td>создание демонстрационных учётных записей</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.4. Хранение данных</h2>
+  <p>SQLite работает в режиме WAL: читатели не блокируют писателя, а <code>busy_timeout=5000</code> смягчает краткие блокировки. Внешние ключи включены через <code>PRAGMA foreign_keys = ON</code>, поэтому удаление пользователя каскадно удаляет его сессии и ключи восстановления, а задача при удалении владельца получает <code>owner_id = NULL</code>.</p>
+  <table class="table-compact">
+    <thead><tr><th>Volume</th><th>Точка монтирования</th><th>Что хранится</th></tr></thead>
+    <tbody>
+      <tr><td><code>lab3-data</code></td><td><code>/app/data</code></td><td><code>lab3.sqlite</code> и служебные файлы WAL</td></tr>
+      <tr><td><code>lab3-uploads</code></td><td><code>/app/uploads</code></td><td>загруженные файлы с UUID-именами</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Почему SQLite, а не отдельный сервер БД.</strong> Для учебного проекта важна воспроизводимость: один контейнер API, никаких дополнительных сервисов, данные сохраняются между перезапусками. Схема и запросы при этом обычные SQL, а <code>better-sqlite3</code> выполняет их синхронно и предсказуемо.</p>
+  </div>
+</div>
+
+<!-- ==================== 3 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">3</span><h1>Модель данных</h1></div>
+    <p class="lead">Схема состоит из семи таблиц. Пользователи, сессии, refresh-ключи, ключи восстановления, аудит, задачи и файлы. Все связи описаны внешними ключами, для частых выборок добавлены индексы.</p>
+  </div>
+
+  <h2>3.1. Таблицы</h2>
+  <table>
+    <thead><tr><th style="width:23%">Таблица</th><th>Ключевые поля</th><th style="width:31%">Назначение</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td><code>email UNIQUE</code>, <code>name</code>, <code>role</code>, <code>password_hash</code>, <code>is_active</code>, <code>failed_attempts</code>, <code>last_failed_at</code>, <code>locked_until</code>, <code>last_login_at</code></td><td>Учётные записи, роль, блокировка подбора, административная блокировка.</td></tr>
+      <tr><td><code>sessions</code></td><td><code>user_id</code>, <code>access_hash UNIQUE</code>, <code>user_agent</code>, <code>ip</code>, <code>access_expires_at</code>, <code>refresh_expires_at</code>, <code>revoked_at</code>, <code>revoked_reason</code></td><td>Одна строка — одно активное подключение. Хранится только хеш access-ключа.</td></tr>
+      <tr><td><code>refresh_tokens</code></td><td><code>session_id</code>, <code>token_hash UNIQUE</code>, <code>expires_at</code>, <code>rotated_at</code>, <code>revoked_at</code></td><td>История refresh-ключей. Нужна для ротации и обнаружения повторного использования.</td></tr>
+      <tr><td><code>password_resets</code></td><td><code>user_id</code>, <code>token_hash UNIQUE</code>, <code>requested_ip</code>, <code>expires_at</code>, <code>used_at</code></td><td>Одноразовые ключи восстановления пароля.</td></tr>
+      <tr><td><code>audit_log</code></td><td><code>at</code>, <code>event</code>, <code>user_id</code>, <code>email</code>, <code>ip</code>, <code>user_agent</code>, <code>request_id</code>, <code>details</code></td><td>Значимые действия: вход, отказ, изменение задач и пользователей.</td></tr>
+      <tr><td><code>tasks</code></td><td><code>owner_id</code>, <code>title</code>, <code>status</code>, <code>due_date</code>, <code>created_at</code>, <code>updated_at</code></td><td>Задачи. <code>owner_id</code> появился в ЛР3; для старых баз выполняется миграция.</td></tr>
+      <tr><td><code>files</code></td><td><code>task_id</code>, <code>uploaded_by</code>, <code>original_name</code>, <code>stored_name UNIQUE</code>, <code>mime_type</code>, <code>size</code>, <code>uploaded_at</code></td><td>Метаданные файлов; сами байты лежат в <code>/app/uploads</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3.2. Связи</h2>
+  <pre>users 1 ─── N sessions 1 ─── N refresh_tokens
+  │
+  ├── 1 ─── N password_resets
+  ├── 1 ─── N tasks 1 ─── N files
+  └── 1 ─── N audit_log (логическая ссылка, без FK)
+
+sessions.user_id        → users.id        ON DELETE CASCADE
+refresh_tokens.session_id → sessions.id   ON DELETE CASCADE
+password_resets.user_id → users.id        ON DELETE CASCADE
+tasks.owner_id          → users.id        ON DELETE SET NULL
+files.task_id           → tasks.id        ON DELETE CASCADE
+files.uploaded_by       → users.id        ON DELETE SET NULL</pre>
+  <p>Каскады выбраны осознанно: удаление пользователя не должно оставлять «висящие» сессии и ключи восстановления. Задачи при удалении владельца не удаляются, а становятся ничейными, чтобы не терять рабочие данные; удалить пользователя с задачами всё равно нельзя без предварительного переназначения.</p>
+
+  <h2>3.3. Ограничения целостности</h2>
+  <ul>
+    <li><code>role IN ('admin','manager','user')</code> — роль нельзя записать произвольной строкой даже прямым SQL-запросом.</li>
+    <li><code>is_active IN (0,1)</code> — согласованный boolean.</li>
+    <li><code>status IN ('new','in_progress','done')</code> — статус задачи ограничен на уровне БД.</li>
+    <li><code>due_date</code> проверяется через <code>GLOB</code> на формат <code>YYYY-MM-DD</code>; прикладная валидация дополнительно проверяет реальность даты.</li>
+    <li><code>size &gt;= 0</code>, уникальность <code>stored_name</code>, уникальность email и хешей токенов.</li>
+    <li><code>ON DELETE CASCADE</code> для дочерних сущностей и <code>SET NULL</code> для ссылок на пользователя в задачах и файлах.</li>
+  </ul>
+
+  <h2>3.4. Индексы и транзакции</h2>
+  <p>Индексы созданы по <code>users.role</code>, <code>sessions.user_id</code>, <code>sessions.access_hash</code>, <code>refresh_tokens.session_id</code>, <code>password_resets.user_id</code>, <code>audit_log.at</code>, <code>audit_log.event</code>, <code>tasks.owner_id</code>, <code>tasks.status</code>, <code>tasks.due_date</code>, <code>files.task_id</code>. Это ровно те поля, по которым идут выборки и проверки прав.</p>
+  <p>Операции, которые должны быть атомарными, выполняются в транзакции:</p>
+  <ul>
+    <li>ротация refresh-ключа: пометить старый как использованный, вставить новый, обновить access-хеш и сроки сессии;</li>
+    <li>применение сброса пароля: обновить <code>password_hash</code> и пометить ключ использованным.</li>
+  </ul>
+  <div class="callout ok">
+    <p><strong>Ответ на вопрос про SQL-инъекции.</strong> Все запросы с пользовательскими данными выполняются через подготовленные выражения <code>db.prepare(...).run/get/all</code> с параметрами. Конкатенации пользовательских строк в SQL нет; динамически подставляются только имена таблиц и колонок из фиксированного кода миграции.</p>
+  </div>
+</div>
+
+<!-- ==================== 4 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">4</span><h1>Пароли и регистрация</h1></div>
+    <p class="lead">Пароль никогда не хранится и не логируется в открытом виде. Используется scrypt — медленная функция вывода ключа, устойчивая к перебору на GPU и к радужным таблицам благодаря случайной соли.</p>
+  </div>
+
+  <h2>4.1. Как хранится пароль</h2>
+  <pre><span class="c">// security.js</span>
+N = 16384, r = 8, p = 1
+соль = 16 случайных байт
+ключ = scrypt(password, salt, 64 байта)
+формат = scrypt$N$r$p$&lt;salt base64url&gt;$&lt;hash base64url&gt;</pre>
+  <p>Параметры подобраны так, чтобы одна проверка занимала десятки миллисекунд и не блокировала event loop на секунды. Память ограничена <code>maxmem = 64 МБ</code>; фактическая потребность при <code>N=16384, r=8</code> — около 16 МБ на вычисление.</p>
+  <p>Сравнение выполняется через <code>crypto.timingSafeEqual</code>, а не через <code>===</code>. Это исключает утечку информации по времени сравнения хешей. Формат хранения содержит параметры, поэтому в будущем можно повысить стоимость без слома старых хешей: проверка читает <code>N</code>, <code>r</code>, <code>p</code> из сохранённой строки.</p>
+
+  <h3>Защита от перечисления аккаунтов</h3>
+  <p>Если email не найден, сервер всё равно выполняет scrypt над заранее созданным «пустым» хешем <code>getDummyHash()</code>. Время ответа для существующего и несуществующего пользователя остаётся сопоставимым. В паре с одинаковым текстом ошибки «Неверный email или пароль» это не позволяет отличить зарегистрированный адрес от незарегистрированного.</p>
+
+  <h2>4.2. Политика паролей</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:32%">Правило</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Минимальная длина</td><td>8 символов (<code>PASSWORD_MIN_LENGTH</code>)</td></tr>
+      <tr><td>Максимальная длина</td><td>128 символов</td></tr>
+      <tr><td>Состав</td><td>хотя бы одна буква (латиница или кириллица) и хотя бы одна цифра</td></tr>
+      <tr><td>Email</td><td>trim, приведение к нижнему регистру, максимум 254 символа, простая проверка формата</td></tr>
+      <tr><td>Имя</td><td>строка, не пустая, максимум 100 символов</td></tr>
+    </tbody>
+  </table>
+  <p>Проверка выполняется и на клиенте для быстрой подсказки, и на сервере как единственный доверенный источник истины. Клиентскую проверку можно обойти, поэтому сервер всегда повторно валидирует тело запроса.</p>
+
+  <h2>4.3. Публичная регистрация</h2>
+  <p>Маршрут <code>POST /api/auth/register</code> доступен без токена. Он принимает <code>email</code>, <code>name</code>, <code>password</code> и <strong>игнорирует любые попытки передать роль</strong>: в <code>createUser</code> жёстко передаётся <code>role: 'user'</code>. Даже если в теле запроса указать <code>role: "admin"</code>, поле будет отвергнуто валидатором как неизвестное, а при корректном наборе полей роль всё равно останется <code>user</code>.</p>
+  <ol class="steps">
+    <li>Валидация полей и проверка уникальности email. Дубликат даёт <code>409 Conflict</code>.</li>
+    <li>Создание пользователя с хешем пароля и ролью <code>user</code>.</li>
+    <li>Сброс счётчиков неудачных входов и отметка <code>last_login_at</code>.</li>
+    <li>Создание сессии и установка refresh-cookie.</li>
+    <li>Ответ <code>201 Created</code> с <code>Location: /api/users/:id</code>, access-ключом и данными пользователя.</li>
+  </ol>
+  <p>Регистрация ограничена по IP: 5 попыток в час. Это снижает массовое создание мусорных учётных записей. Пользователь сразу оказывается в системе — отдельный вход после регистрации не требуется.</p>
+  <div class="callout">
+    <p><strong>Почему регистрация не выдаёт роль manager.</strong> Повышение прав — административная операция. Публичный маршрут не должен позволять выбирать привилегии; иначе любой пользователь смог бы зарегистрироваться администратором. Роли выдаёт только <code>admin</code>: через <code>PATCH /api/users/:id</code> (смена роли) или <code>POST /api/users</code> (создание сразу с нужной ролью).</p>
+  </div>
+
+  <h2>4.4. Как пользователь получает роль</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:38%">Путь</th><th>Какая роль получается</th></tr></thead>
+    <tbody>
+      <tr><td>Публичная регистрация <code>POST /api/auth/register</code></td><td>Всегда <code>user</code>. Поле <code>role</code> в теле — неизвестное, ответ <code>422</code>. Роль задана константой в обработчике.</td></tr>
+      <tr><td>Первый запуск с пустой БД и <code>SEED_DEMO_USERS=true</code></td><td>Создаются четыре демо-учётки: <code>admin</code>, <code>manager</code>, <code>user</code>, <code>user</code>. Сидирование выполняется только если в таблице <code>users</code> нет ни одной записи.</td></tr>
+      <tr><td>Администратор: <code>POST /api/users</code></td><td>Любая из <code>admin</code>, <code>manager</code>, <code>user</code>. Поле <code>role</code> проверяется по списку; по умолчанию <code>user</code>.</td></tr>
+      <tr><td>Администратор: <code>PATCH /api/users/:id</code></td><td>Смена роли на любую допустимую. Нельзя разжаловать последнего активного администратора — <code>409</code>.</td></tr>
+    </tbody>
+  </table>
+  <p>Самостоятельно повысить себе роль нельзя: маршрутов «стать менеджером» нет, а <code>PATCH /api/users/:id</code> целиком закрыт <code>authenticate + requireRole('admin')</code>. Менеджер не управляет пользователями — его права ограничены задачами.</p>
+</div>
+
+<!-- ==================== 5 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">5</span><h1>Временные ключи и refresh</h1></div>
+    <p class="lead">Используются два независимых ключа: короткоживущий access для обычных запросов и долгоживущий refresh для получения нового access. Оба случайны, оба хранятся в БД только в виде SHA-256-хеша.</p>
+  </div>
+
+  <h2>5.1. Параметры</h2>
+  <table>
+    <thead><tr><th style="width:22%">Свойство</th><th style="width:28%">Access-ключ</th><th>Refresh-ключ</th></tr></thead>
+    <tbody>
+      <tr><td>Длина</td><td>32 случайных байта (base64url, 43 символа)</td><td>48 случайных байт (base64url, 64 символа)</td></tr>
+      <tr><td>Время жизни</td><td>15 минут</td><td>7 дней; продлевается при каждой ротации</td></tr>
+      <tr><td>Передача</td><td><code>Authorization: Bearer &lt;token&gt;</code></td><td>cookie <code>refresh_token</code></td></tr>
+      <tr><td>Хранение на клиенте</td><td>только в памяти JavaScript</td><td>HttpOnly-cookie, недоступна скриптам</td></tr>
+      <tr><td>Хранение на сервере</td><td><code>sessions.access_hash</code>, SHA-256</td><td><code>refresh_tokens.token_hash</code>, SHA-256</td></tr>
+      <tr><td>Отзыв</td><td>через отзыв сессии</td><td>через отзыв сессии или конкретного ключа</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.2. Почему не JWT</h2>
+  <p>JWT удобен для stateless-сценариев, но его нельзя мгновенно отозвать: подпись остаётся валидной до истечения срока. В ЛР3 требуется контроль подключений и принудительное завершение сессий, поэтому выбран <strong>opaque-токен</strong>: случайная строка, которая ищется в таблице <code>sessions</code>. Это даёт:</p>
+  <ul>
+    <li>мгновенный отзыв — достаточно выставить <code>revoked_at</code>;</li>
+    <li>проверку <code>is_active</code> пользователя на каждом запросе;</li>
+    <li>учёт <code>last_seen_at</code>, IP и User-Agent;</li>
+    <li>отсутствие секрета подписи, который нужно хранить и ротировать;</li>
+    <li>простое обнаружение повторного использования refresh-ключа.</li>
+  </ul>
+  <p>Плата — обращение к БД на каждый запрос. Для учебного проекта это несущественно; в высоконагруженной системе можно добавить кеш или короткоживущий JWT в качестве оптимизации, сохранив серверный список отзыва.</p>
+
+  <h2>5.3. Жизненный цикл</h2>
+  <div class="flow">
+    <div class="flow-box"><b>POST /login</b>email + пароль</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>Сессия</b>access + refresh</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>Клиент</b>access в памяти,<br>refresh в cookie</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><b>Через 15 мин</b>POST /refresh</div>
+  </div>
+  <ol class="steps">
+    <li>При входе создаётся строка <code>sessions</code> и первая строка <code>refresh_tokens</code>. В ответе возвращается access-ключ, а refresh устанавливается cookie.</li>
+    <li>Клиент добавляет <code>Authorization: Bearer …</code> к каждому защищённому запросу. Сервер ищет SHA-256-хеш в <code>sessions</code>, проверяет срок и отсутствие отзыва.</li>
+    <li>Когда access истёк или сервер вернул <code>401</code>, клиент один раз вызывает <code>POST /api/auth/refresh</code>. Cookie уходит автоматически, потому что её <code>Path=/api/auth</code>.</li>
+    <li>Сервер ротирует refresh: помечает старый ключ <code>rotated_at</code>, создаёт новый, обновляет access-хеш и сроки сессии, возвращает новый access и ставит новую cookie.</li>
+    <li>При выходе <code>POST /api/auth/logout</code> отзывает сессию, все её refresh-ключи и очищает cookie.</li>
+  </ol>
+
+  <h3>Атрибуты refresh-cookie</h3>
+  <table class="table-compact">
+    <thead><tr><th style="width:24%">Атрибут</th><th>Значение и зачем</th></tr></thead>
+    <tbody>
+      <tr><td><code>HttpOnly</code></td><td>JavaScript не может прочитать cookie — XSS не украдёт refresh-ключ напрямую.</td></tr>
+      <tr><td><code>SameSite=Strict</code></td><td>Cookie не отправляется при межсайтовых переходах и запросах — дополнительная защита от CSRF.</td></tr>
+      <tr><td><code>Secure</code></td><td>В production включается обязательно; в локальном Docker выключен, потому что приложение работает по HTTP.</td></tr>
+      <tr><td><code>Path=/api/auth</code></td><td>Cookie не уходит в <code>/api/tasks</code> и другие разделы — меньше поверхность утечки.</td></tr>
+      <tr><td><code>Max-Age=7 дней</code></td><td>Соответствует времени жизни refresh-сессии.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5.4. Ротация и обнаружение повторного использования</h2>
+  <p>Каждый refresh-ключ используется один раз. В таблице <code>refresh_tokens</code> хранится история: старые строки не удаляются сразу, а получают <code>rotated_at</code>. Это позволяет отличить нормальное истечение от атаки.</p>
+  <pre><span class="c">// упрощённо, services/sessions.js</span>
+tokenRow = найти refresh по SHA-256(token)
+если tokenRow.rotated_at:
+    <span class="y">отозвать ВСЕ сессии пользователя</span>
+    вернуть reason = 'reuse'
+если tokenRow.revoked_at или сессия отозвана:
+    вернуть reason = 'revoked'
+если истёк срок:
+    вернуть reason = 'expired'
+
+в транзакции:
+    старый.rotated_at = now
+    вставить новый refresh
+    sessions.access_hash = SHA-256(новый access)
+    продлить access_expires_at и refresh_expires_at</pre>
+  <p>Сценарий атаки: злоумышленник украл refresh-cookie, легитимный клиент и атакующий используют один и тот же ключ. Кто-то из них применит его вторым — сервер увидит <code>rotated_at</code> и отзовёт <strong>все</strong> сессии пользователя. Оба участника потеряют доступ, но атакующий не получит долгую сессию. Событие <code>auth.refresh.reuse</code> попадает в аудит.</p>
+  <div class="callout warn">
+    <p><strong>Компромисс.</strong> При ложном срабатывании (например, две вкладки одновременно обновили ключ) пользователь будет разлогинен. Клиент смягчает это single-flight-механизмом: одновременно выполняется только один refresh, остальные запросы ждут его результата.</p>
+  </div>
+
+  <h2>5.5. Хеширование токенов</h2>
+  <p>Для токенов используется SHA-256, а не scrypt. Причина: токен уже содержит 256–384 бита случайности, перебирать его бессмысленно. Зато нужен быстрый детерминированный поиск по индексу <code>UNIQUE</code>. Пароли — другое дело: у них низкая энтропия, поэтому там нужен медленный scrypt с солью.</p>
+</div>
+
+<!-- ==================== 6 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">6</span><h1>Ролевая модель</h1></div>
+    <p class="lead">Роль хранится в <code>users.role</code> и проверяется на сервере. Клиент лишь скрывает недоступные пункты меню; настоящая защита всегда находится в API.</p>
+  </div>
+
+  <h2>6.1. Матрица прав</h2>
+  <table>
+    <thead><tr><th style="width:36%">Действие</th><th class="center">user</th><th class="center">manager</th><th class="center">admin</th></tr></thead>
+    <tbody>
+      <tr><td>Войти, выйти, восстановить пароль</td><td class="center">да</td><td class="center">да</td><td class="center">да</td></tr>
+      <tr><td>Видеть список задач</td><td class="center">только свои</td><td class="center">все</td><td class="center">все</td></tr>
+      <tr><td>Создать задачу</td><td class="center">только себе</td><td class="center">любому активному</td><td class="center">любому активному</td></tr>
+      <tr><td>Читать, менять, удалять задачу</td><td class="center">только свою</td><td class="center">любую</td><td class="center">любую</td></tr>
+      <tr><td>Загружать и удалять файлы задачи</td><td class="center">только своей</td><td class="center">любой</td><td class="center">любой</td></tr>
+      <tr><td>Список пользователей, создание, роли, блокировка</td><td class="center">нет</td><td class="center">нет</td><td class="center">да</td></tr>
+      <tr><td>Снять блокировку после подбора</td><td class="center">нет</td><td class="center">нет</td><td class="center">да</td></tr>
+      <tr><td>Завершить все сеансы пользователя</td><td class="center">нет</td><td class="center">нет</td><td class="center">да</td></tr>
+      <tr><td>Журнал аудита</td><td class="center">нет</td><td class="center">нет</td><td class="center">да</td></tr>
+      <tr><td>Все активные сессии (<code>/api/sessions</code>)</td><td class="center">нет</td><td class="center">нет</td><td class="center">да</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6.2. Как устроена проверка</h2>
+  <p>Есть два уровня:</p>
+  <ol>
+    <li><strong>Маршрутный.</strong> <code>authenticate</code> разбирает <code>Bearer</code>, находит сессию, проверяет срок и активность пользователя. Затем <code>requireRole('admin')</code> отсекает всех, кроме администратора. Так защищены <code>/api/users</code>, <code>/api/audit</code> и <code>/api/sessions</code>.</li>
+    <li><strong>Ресурсный.</strong> Для задач и файлов одной роли мало: нужно проверить владельца. <code>requireTaskAccess</code> возвращает <code>404</code>, если задачи нет, и <code>403</code>, если она принадлежит другому пользователю. Для роли <code>user</code> это единственная допустимая ситуация.</li>
+  </ol>
+  <pre><span class="c">// routes/tasks.js</span>
+GET  /api/tasks          → user: WHERE owner_id = me; manager/admin: все
+POST /api/tasks          → ownerId по умолчанию = me
+                           user может указать только себя
+                           manager/admin — любого активного пользователя
+GET/PUT/PATCH/DELETE /api/tasks/:id
+                         → user: только owner_id = me
+                         → manager/admin: любая</pre>
+
+  <h2>6.3. Особые правила для администраторов</h2>
+  <ul>
+    <li>Нельзя заблокировать собственную учётную запись — <code>409 Conflict</code>.</li>
+    <li>Нельзя удалить собственную учётную запись — <code>409 Conflict</code>.</li>
+    <li>Нельзя разжаловать или заблокировать последнего активного администратора — <code>409 Conflict</code>.</li>
+    <li>Удаление пользователя с задачами запрещено: сначала нужно переназначить или удалить задачи.</li>
+    <li>Блокировка пользователя и смена пароля администратором отзывают все его сессии.</li>
+  </ul>
+  <p>Эти правила предотвращают «самоблокировку» системы, когда после серии неосторожных действий не остаётся ни одного администратора.</p>
+
+  <div class="callout">
+    <p><strong>Важная деталь по менеджеру.</strong> В коде <code>resolveOwnerId</code> ограничивает только роль <code>user</code>. Менеджер и администратор могут назначить владельцем задачи любого активного пользователя, включая другого менеджера или администратора. Если на защите спросят «может ли менеджер менять владельца» — отвечайте по коду: да, может, кроме назначения неактивного или несуществующего пользователя. Это осознанное право уровня manager.</p>
+  </div>
+
+  <h2>6.4. 401 или 403</h2>
+  <p><code>401 Unauthorized</code> означает, что сервер не знает, кто вы: нет токена, он истёк или отозван. Ответ содержит <code>WWW-Authenticate: Bearer</code>. <code>403 Forbidden</code> означает, что вы опознаны, но прав недостаточно: например, <code>user</code> пытается открыть чужую задачу или не-admin заходит в <code>/api/users</code>. Смешивать эти коды нельзя: клиент по <code>401</code> пытается обновить токен, по <code>403</code> — показывает отказ.</p>
+</div>
+
+<!-- ==================== 7 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">7</span><h1>Защита от подбора</h1></div>
+    <p class="lead">Защита двухуровневая: сначала ограничивается количество попыток с одного IP, затем блокируется конкретная учётная запись. Дополнительно выравнивается время ответа, чтобы нельзя было перечислять пользователей.</p>
+  </div>
+
+  <h2>7.1. Блокировка учётной записи</h2>
+  <p>Счётчики хранятся в БД: <code>failed_attempts</code>, <code>last_failed_at</code>, <code>locked_until</code>. Это значит, что блокировка переживает перезапуск контейнера.</p>
+  <ol class="steps">
+    <li>При неверном пароле вызывается <code>recordFailedLogin</code>.</li>
+    <li>Если предыдущая ошибка была больше 15 минут назад, счётчик начинается заново с 1. Иначе увеличивается.</li>
+    <li>На пятом счётчике (<code>LOGIN_MAX_ATTEMPTS=5</code>) выставляется <code>locked_until = now + 15 минут</code>.</li>
+    <li>Любая следующая попытка входа в этот аккаунт сразу возвращает <code>429</code> с <code>Retry-After</code>, даже если пароль теперь правильный.</li>
+    <li>Успешный вход сбрасывает счётчики; истечение блокировки также очищает их при следующей проверке.</li>
+    <li>Администратор может снять блокировку вручную через <code>POST /api/users/:id/unlock</code>; восстановление пароля тоже снимает блокировку.</li>
+  </ol>
+  <p>Ответ при блокировке содержит <code>Retry-After</code> в секундах. Клиент показывает сообщение и не пытается автоматически повторять запрос.</p>
+
+  <h2>7.2. Лимиты по IP</h2>
+  <table>
+    <thead><tr><th style="width:34%">Группа запросов</th><th style="width:24%">Лимит</th><th>Что защищает</th></tr></thead>
+    <tbody>
+      <tr><td>Общий API</td><td>300 запросов / минуту</td><td>От перегрузки и грубого перебора эндпоинтов.</td></tr>
+      <tr><td><code>POST /api/auth/login</code></td><td>10 запросов / 10 минут</td><td>От распределённого подбора с одного адреса.</td></tr>
+      <tr><td><code>POST /api/auth/register</code></td><td>5 запросов / час</td><td>От массового создания аккаунтов.</td></tr>
+      <tr><td><code>POST /api/auth/forgot-password</code> и <code>reset-password</code></td><td>10 запросов / час</td><td>От спама письмами и перебора ключей восстановления.</td></tr>
+    </tbody>
+  </table>
+  <p>Лимитер — sliding window в памяти процесса. Он возвращает заголовки <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, <code>RateLimit-Reset</code>, а при превышении — <code>429</code> и <code>Retry-After</code>. Ключ по умолчанию — <code>req.ip</code>; <code>trust proxy</code> настроен, чтобы за nginx видеть реальный адрес из <code>X-Forwarded-For</code>.</p>
+
+  <h2>7.3. Защита от перечисления</h2>
+  <ul>
+    <li>Неверный пароль и неизвестный email дают одинаковый <code>401</code> и одинаковый текст «Неверный email или пароль».</li>
+    <li>Для неизвестного email выполняется scrypt над dummy-хешем, чтобы время ответа не отличалось.</li>
+    <li>Восстановление пароля всегда отвечает <code>202</code> с нейтральным сообщением, независимо от существования аккаунта.</li>
+    <li>В аудит пишется причина (<code>unknown_user</code> / <code>bad_password</code>), но наружу эта разница не выходит.</li>
+  </ul>
+
+  <h2>7.4. Ограничения и честные оговорки</h2>
+  <div class="callout warn">
+    <p><strong>Что важно сказать на защите.</strong> IP-лимиты хранятся в памяти одного процесса. При перезапуске они обнуляются, а при нескольких экземплярах API каждый считает отдельно. Для production нужен общий store (Redis) или лимиты на уровне reverse proxy. Блокировка аккаунта хранится в БД и от перезапуска не зависит.</p>
+  </div>
+  <p>Есть и обратная сторона: зная email, злоумышленник может намеренно заблокировать чужую учётную запись на 15 минут. Это классический trade-off между защитой от подбора и доступностью. Смягчение: короткая автоматическая разблокировка, отдельный IP-лимит, возможность администратора снять блокировку и восстановление пароля.</p>
+</div>
+
+<!-- ==================== 8 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">8</span><h1>Сессии и контроль подключений</h1></div>
+    <p class="lead">Каждый вход создаёт отдельную серверную сессию. Она хранит IP, User-Agent, время создания, последней активности и сроки действия ключей. Сессию можно отозвать, и это немедленно прекращает доступ.</p>
+  </div>
+
+  <h2>8.1. API управления сессиями</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:38%">Маршрут</th><th style="width:16%">Доступ</th><th>Назначение</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /api/auth/sessions</code></td><td>любой вход</td><td>Свои активные сессии; текущая помечается <code>current: true</code>.</td></tr>
+      <tr><td><code>DELETE /api/auth/sessions</code></td><td>любой вход</td><td>Завершить все свои сессии, кроме текущей.</td></tr>
+      <tr><td><code>DELETE /api/auth/sessions/:id</code></td><td>владелец</td><td>Завершить конкретную свою сессию; чужая даёт <code>404</code>.</td></tr>
+      <tr><td><code>GET /api/sessions?userId=</code></td><td>admin</td><td>Все активные сессии, при необходимости — одного пользователя.</td></tr>
+      <tr><td><code>DELETE /api/users/:id/sessions</code></td><td>admin</td><td>Принудительно завершить все сеансы пользователя.</td></tr>
+    </tbody>
+  </table>
+  <p>Серверные маршруты полностью сохранены. В клиенте отдельный экран «Подключения» убран; администратор завершает сеансы кнопкой в разделе «Пользователи». Это удобно для демонстрации: одно действие — понятный результат.</p>
+
+  <h2>8.2. Причины отзыва</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:34%">Причина (<code>revoked_reason</code>)</th><th>Когда возникает</th></tr></thead>
+    <tbody>
+      <tr><td><code>logout</code></td><td>Пользователь нажал «Выйти».</td></tr>
+      <tr><td><code>logout_session</code></td><td>Завершена конкретная сессия через API.</td></tr>
+      <tr><td><code>logout_others</code></td><td>Завершены все сессии, кроме текущей.</td></tr>
+      <tr><td><code>logout_all</code></td><td>Общий отзыв всех сессий пользователя.</td></tr>
+      <tr><td><code>password_change</code></td><td>Пользователь сменил пароль; остальные сессии завершены.</td></tr>
+      <tr><td><code>password_reset</code></td><td>Пароль восстановлен по email; все сессии завершены.</td></tr>
+      <tr><td><code>refresh_reuse</code></td><td>Обнаружено повторное использование refresh-ключа.</td></tr>
+      <tr><td><code>user_blocked</code>, <code>user_deleted</code></td><td>Администратор заблокировал или удалил учётную запись.</td></tr>
+      <tr><td><code>password_admin_reset</code></td><td>Администратор задал новый пароль пользователю.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8.3. Проверка сессии на каждом запросе</h2>
+  <p><code>authenticate</code> ищет сессию по SHA-256-хешу access-ключа, затем проверяет:</p>
+  <ul>
+    <li>сессия не отозвана (<code>revoked_at IS NULL</code>);</li>
+    <li><code>access_expires_at</code> ещё не наступил;</li>
+    <li>пользователь активен (<code>is_active = 1</code>).</li>
+  </ul>
+  <p>Если хотя бы одно условие не выполнено, возвращается <code>401</code> с <code>WWW-Authenticate</code>. Клиент по этому коду пытается обновить ключ; если refresh тоже недействителен, очищает состояние и уводит на вход.</p>
+  <p><code>last_seen_at</code> обновляется не на каждом запросе, а не чаще раза в минуту. Это снижает нагрузку на запись в SQLite и не мешает отображать активность.</p>
+
+  <h2>8.4. Очистка</h2>
+  <p>При старте приложения вызывается <code>cleanupExpiredTokens()</code>: удаляются истёкшие refresh-ключи, которые уже были ротированы или отозваны. Активные сессии не удаляются, пока не истёк их срок или пока их не отзовут. Это предотвращает бесконечный рост истории refresh-ключей.</p>
+  <div class="callout ok">
+    <p><strong>Что показать.</strong> Войти двумя браузерами под одним пользователем, открыть «Пользователи» под администратором и завершить сеансы этого пользователя. Во втором браузере следующий запрос получит <code>401</code>, и клиент вернёт экран входа.</p>
+  </div>
+</div>
+
+<!-- ==================== 9 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">9</span><h1>Восстановление пароля</h1></div>
+    <p class="lead">Восстановление построено на одноразовом случайном ключе. В БД хранится только его хеш, ключ живёт 30 минут, а новый запрос инвалидирует предыдущий. После смены пароля все сессии отзываются.</p>
+  </div>
+
+  <h2>9.1. Сценарий</h2>
+  <ol class="steps">
+    <li>Пользователь вводит email на экране «Забыли пароль?». Клиент вызывает <code>POST /api/auth/forgot-password</code>.</li>
+    <li>Сервер всегда отвечает <code>202 Accepted</code> с нейтральным текстом: «Если учётная запись существует, письмо отправлено». Существование аккаунта не раскрывается.</li>
+    <li>Если пользователь существует и активен, создаётся 32-байтовый ключ. В <code>password_resets</code> пишется SHA-256-хеш, IP запроса и срок <code>now + 30 минут</code>. Все предыдущие неиспользованные ключи этого пользователя помечаются использованными.</li>
+    <li>Письмо отправляется через Nodemailer. В Docker это MailHog; без SMTP письмо попадает в структурированный лог (<code>mail.dev_outbox</code>), а не теряется.</li>
+    <li>Ссылка ведёт на <code>/#/reset-password?token=…</code>. Клиент показывает форму нового пароля.</li>
+    <li><code>POST /api/auth/reset-password</code> проверяет ключ: существует, не использован, не истёк. Пароль хешируется, ключ помечается использованным, все сессии пользователя отзываются, refresh-cookie очищается.</li>
+    <li>Ответ <code>204 No Content</code>. Пользователь входит с новым паролем.</li>
+  </ol>
+
+  <h2>9.2. Свойства безопасности</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:38%">Свойство</th><th>Реализация</th></tr></thead>
+    <tbody>
+      <tr><td>Ключ нельзя подобрать</td><td>32 случайных байта, в БД только SHA-256-хеш.</td></tr>
+      <tr><td>Ключ одноразовый</td><td><code>used_at</code>; повторное использование отклоняется.</td></tr>
+      <tr><td>Короткий срок</td><td>30 минут (<code>RESET_TOKEN_TTL_MS</code>).</td></tr>
+      <tr><td>Новый запрос отменяет старый</td><td><code>invalidateUserResets</code> перед созданием нового ключа.</td></tr>
+      <tr><td>Не раскрывает аккаунт</td><td>Одинаковый <code>202</code> для существующего и несуществующего email.</td></tr>
+      <tr><td>Смена пароля завершает сессии</td><td><code>revokeAllSessions(userId, 'password_reset')</code>.</td></tr>
+      <tr><td>Снимает блокировку подбора</td><td><code>updatePassword</code> очищает <code>failed_attempts</code> и <code>locked_until</code>.</td></tr>
+      <tr><td>Защита от спама</td><td>10 запросов в час с одного IP на <code>forgot-password</code> и <code>reset-password</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.3. MailHog</h2>
+  <p>MailHog принимает SMTP на порту 1025 внутри Docker-сети и показывает письма в веб-интерфейсе на <code>http://localhost:8025</code>. Письмо содержит тему «Восстановление доступа к «Списку задач»», обращение по имени и ссылку вида:</p>
+  <pre>http://localhost:3000/#/reset-password?token=XXXXXXXX...
+Ссылка действует 30 мин и может быть использована один раз.</pre>
+  <p>Для демонстрации: откройте MailHog, запросите восстановление для <code>user@example.com</code>, откройте письмо, перейдите по ссылке и задайте новый пароль. Старый пароль после этого не работает, а все прежние сессии пользователя завершены.</p>
+  <div class="callout warn">
+    <p><strong>Если письмо не пришло.</strong> Проверьте, что контейнер <code>lab3-mailhog</code> запущен, а в окружении API заданы <code>SMTP_HOST=mailhog</code> и <code>SMTP_PORT=1025</code>. Если SMTP не задан вовсе, ссылка будет в логах API: <code>docker compose logs api | Select-String "mail.dev_outbox"</code>.</p>
+  </div>
+
+  <h2>9.4. Коды ответов</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:20%">Код</th><th>Когда</th></tr></thead>
+    <tbody>
+      <tr><td><code>202</code></td><td>Запрос восстановления принят (всегда, если тело валидно).</td></tr>
+      <tr><td><code>204</code></td><td>Пароль успешно изменён по ключу.</td></tr>
+      <tr><td><code>400</code></td><td>Ключ недействителен, истёк или уже использован.</td></tr>
+      <tr><td><code>403</code></td><td>Учётная запись заблокирована администратором.</td></tr>
+      <tr><td><code>422</code></td><td>Слабый пароль или отсутствующие поля.</td></tr>
+      <tr><td><code>429</code></td><td>Превышен лимит запросов восстановления.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9.5. Если SMTP недоступен</h2>
+  <p>Отправка письма обёрнута в <code>try/catch</code> внутри обработчика восстановления. Ошибка SMTP логируется событием <code>password_reset.mail_failed</code>, но клиенту всё равно возвращается <code>202</code> с нейтральным текстом. Это сделано осознанно: иначе по разнице ответов можно было бы понять, существует ли аккаунт. Ключ при этом уже создан, поэтому после восстановления SMTP письмо можно запросить повторно.</p>
+
+  <div class="nobreak">
+  <h2>9.6. Что проверено на стенде</h2>
+  <ol class="steps">
+    <li><code>POST /api/auth/forgot-password</code> для <code>user@example.com</code> вернул <code>202</code> и нейтральное сообщение.</li>
+    <li>В MailHog появилось ровно одно письмо: получатель <code>user@example.com</code>, тема «Восстановление доступа к «Списку задач»».</li>
+    <li>В письме ссылка <code>http://localhost:3000/#/reset-password?token=…</code>; длина ключа — 43 символа base64url (32 байта).</li>
+    <li>Переход по ссылке и <code>POST /api/auth/reset-password</code> дали <code>204</code>; повторное использование того же ключа — <code>400</code>.</li>
+    <li>Проверка роли: регистрация с <code>role: "admin"</code> вернула <code>422</code>; обычная регистрация — <code>201</code> и <code>role: "user"</code>; после <code>PATCH</code> администратором роль стала <code>manager</code>; попытка менеджера вызвать <code>PATCH /api/users/1</code> вернула <code>403</code>.</li>
+  </ol>
+  </div>
+
+  <h2>9.7. Отправка и на реальную почту, и в MailHog</h2>
+  <p>По умолчанию основным SMTP остаётся MailHog. Чтобы письма реально уходили получателю, а копия оставалась в MailHog для отладки, задайте основной SMTP и включите зеркало в <code>.env</code> рядом с <code>docker-compose.yml</code>:</p>
+  <pre>SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=you@gmail.com
+SMTP_PASS=app-password
+MAIL_FROM=Список задач &lt;you@gmail.com&gt;
+
+MAIL_MIRROR_ENABLED=true
+MAIL_MIRROR_HOST=mailhog
+MAIL_MIRROR_PORT=1025
+
+APP_ORIGIN=https://tasks.example.com</pre>
+  <p>После изменения: <code>docker compose up -d --build api</code>. Основное письмо уходит на реальный адрес, копия — в MailHog с темой <code>[копия] …</code>. В логах появляются <code>mail.sent</code> и <code>mail.mirrored</code>.</p>
+  <table class="table-compact">
+    <thead><tr><th style="width:34%">Переменная</th><th>Смысл</th></tr></thead>
+    <tbody>
+      <tr><td><code>MAIL_MIRROR_ENABLED</code></td><td><code>true</code> включает дублирование; по умолчанию <code>false</code>.</td></tr>
+      <tr><td><code>MAIL_MIRROR_HOST</code> / <code>PORT</code></td><td>Второй SMTP, обычно <code>mailhog</code>:<code>1025</code>.</td></tr>
+      <tr><td><code>MAIL_MIRROR_SECURE</code></td><td><code>true</code> для SMTPS (обычно порт 465).</td></tr>
+      <tr><td><code>MAIL_MIRROR_USER</code> / <code>PASS</code></td><td>Необязательная аутентификация второго SMTP.</td></tr>
+    </tbody>
+  </table>
+  <p>Копирование реализовано в <code>mailer.js</code>: сначала отправляется основное письмо, затем копия. Ошибка зеркала не влияет на основную доставку — она логируется как <code>mail.mirror_failed</code>, а клиент всё равно получает <code>202</code>. Если зеркало указывает на тот же хост и порт, что основной SMTP, копия пропускается.</p>
+  <p><strong>Безопасность.</strong> Копия письма восстановления содержит действующий ключ. Включайте зеркало только для отладки, не публикуйте MailHog в интернет и выключайте <code>MAIL_MIRROR_ENABLED</code> после проверки. Для реальной почты также нужны публичный <code>APP_ORIGIN</code> (иначе ссылка ведёт на localhost), <code>COOKIE_SECURE=true</code> при HTTPS и настроенные SPF/DKIM у домена отправителя.</p>
+</div>
+
+<!-- ==================== 10 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">10</span><h1>HTTP-семантика и ошибки</h1></div>
+    <p class="lead">API следует единому контракту: ошибки в формате RFC 9457 <code>application/problem+json</code>, корректные коды, осмысленные заголовки и явное указание допустимых методов.</p>
+  </div>
+
+  <h2>10.1. Формат ошибки</h2>
+  <pre>{
+  <span class="g">"type"</span>: "about:blank",
+  <span class="g">"title"</span>: "Ошибка валидации",
+  <span class="g">"status"</span>: 422,
+  <span class="g">"detail"</span>: "Данные не прошли проверку",
+  <span class="g">"instance"</span>: "/api/tasks",
+  <span class="g">"requestId"</span>: "0f3c...",
+  <span class="g">"errors"</span>: [
+    { "field": "title", "message": "Поле title обязательно" }
+  ]
+}</pre>
+  <p><code>type</code> по умолчанию <code>about:blank</code>, <code>instance</code> — исходный URL, <code>requestId</code> — идентификатор запроса из заголовка <code>X-Request-ID</code>. Массив <code>errors</code> появляется только при ошибках валидации и перечисляет конкретные поля. Клиент может показать их рядом с полями формы.</p>
+
+  <h2>10.2. Коды и их смысл</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:12%">Код</th><th style="width:34%">Когда используется</th><th>Пример</th></tr></thead>
+    <tbody>
+      <tr><td><code>200</code></td><td>Успешное чтение или изменение</td><td><code>GET /api/tasks</code></td></tr>
+      <tr><td><code>201</code></td><td>Создан ресурс</td><td>задача, пользователь, файл; с <code>Location</code></td></tr>
+      <tr><td><code>202</code></td><td>Запрос принят асинхронно</td><td><code>forgot-password</code></td></tr>
+      <tr><td><code>204</code></td><td>Успех без тела</td><td>удаление, выход, сброс пароля</td></tr>
+      <tr><td><code>400</code></td><td>Некорректный синтаксис/параметр</td><td>битый JSON, плохой id, истёкший reset-ключ</td></tr>
+      <tr><td><code>401</code></td><td>Нет или недействителен токен</td><td>истёк access, отозвана сессия</td></tr>
+      <tr><td><code>403</code></td><td>Прав недостаточно или origin недоверенный</td><td>чужая задача, не-admin в <code>/api/users</code></td></tr>
+      <tr><td><code>404</code></td><td>Ресурс или маршрут не найден</td><td>неизвестный <code>/api/...</code></td></tr>
+      <tr><td><code>405</code></td><td>Метод не поддерживается</td><td><code>POST /api/health</code>, с <code>Allow</code></td></tr>
+      <tr><td><code>409</code></td><td>Конфликт состояния</td><td>дубликат email, последний admin</td></tr>
+      <tr><td><code>413</code></td><td>Слишком большое тело или файл</td><td>файл больше 10 МБ</td></tr>
+      <tr><td><code>415</code></td><td>Неподдерживаемый Content-Type</td><td>не JSON или не multipart</td></tr>
+      <tr><td><code>422</code></td><td>Семантическая ошибка валидации</td><td>пустой title, слабый пароль</td></tr>
+      <tr><td><code>429</code></td><td>Превышен лимит или блокировка</td><td><code>Retry-After</code></td></tr>
+      <tr><td><code>500</code></td><td>Внутренняя ошибка</td><td>без утечки деталей наружу</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.3. Заголовки</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:30%">Заголовок</th><th>Когда и зачем</th></tr></thead>
+    <tbody>
+      <tr><td><code>WWW-Authenticate: Bearer …</code></td><td>На <code>401</code>, с кодом ошибки <code>invalid_token</code> или <code>invalid_grant</code>.</td></tr>
+      <tr><td><code>Allow</code></td><td>На <code>405</code>: список допустимых методов, включая <code>OPTIONS</code>.</td></tr>
+      <tr><td><code>Retry-After</code></td><td>На <code>429</code>: через сколько секунд повторить.</td></tr>
+      <tr><td><code>Location</code></td><td>На <code>201</code>: URL созданного ресурса.</td></tr>
+      <tr><td><code>X-Request-ID</code></td><td>На всех ответах; совпадает с <code>requestId</code> в ошибке и логах.</td></tr>
+      <tr><td><code>RateLimit-Limit / Remaining / Reset</code></td><td>Состояние лимитера для диагностики и клиента.</td></tr>
+      <tr><td><code>Cache-Control: no-store</code></td><td>Для всего <code>/api</code>, чтобы ответы с данными не кешировались.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.4. Content-Type и размеры</h2>
+  <p>Для JSON-маршрутов требуется <code>application/json</code> (или <code>application/*+json</code>); иначе — <code>415</code>. Для загрузки файла требуется <code>multipart/form-data</code> и поле <code>file</code>. JSON-тело ограничено 100 КБ, файл — 10 МБ. Слишком большое тело даёт <code>413</code>, а не обрыв соединения.</p>
+
+  <h2>10.5. CSRF и Origin</h2>
+  <p>Refresh-ключ лежит в cookie, поэтому теоретически возможна CSRF-атака. Защита состоит из трёх слоёв:</p>
+  <ul>
+    <li><code>SameSite=Strict</code> — cookie не отправляется с чужих сайтов;</li>
+    <li>проверка <code>Origin</code> для <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>: если заголовок есть, его host должен совпадать с <code>APP_ORIGIN</code> или host запроса;</li>
+    <li>access-ключ передаётся в <code>Authorization</code>, а не в cookie, поэтому обычные API-запросы не подделываются межсайтово.</li>
+  </ul>
+  <p>Запрос без <code>Origin</code> пропускается: так работают curl, мобильные клиенты и серверные интеграции. Это осознанно: проверка защищает браузерный сценарий, а не заменяет аутентификацию.</p>
+
+  <h2>10.6. Security-заголовки</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:44%">Заголовок</th><th>Значение</th></tr></thead>
+    <tbody>
+      <tr><td><code>X-Content-Type-Options</code></td><td><code>nosniff</code> — браузер не угадывает MIME.</td></tr>
+      <tr><td><code>X-Frame-Options</code></td><td><code>DENY</code> — запрет встраивания в iframe.</td></tr>
+      <tr><td><code>Referrer-Policy</code></td><td><code>no-referrer</code> — не утекает URL с токеном.</td></tr>
+      <tr><td><code>Cross-Origin-Resource-Policy</code></td><td><code>same-origin</code> — ресурсы не отдаются чужим origin.</td></tr>
+      <tr><td><code>X-Powered-By</code></td><td>Отключён, чтобы не раскрывать Express.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>10.7. Карта API</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:46%">Маршрут</th><th>Назначение</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /api/health</code></td><td>Статус, версия, uptime, имя БД.</td></tr>
+      <tr><td><code>POST /api/auth/login</code></td><td>Вход, выдача access и refresh-cookie.</td></tr>
+      <tr><td><code>POST /api/auth/register</code></td><td>Публичная регистрация с ролью <code>user</code>.</td></tr>
+      <tr><td><code>POST /api/auth/refresh</code></td><td>Ротация refresh и выдача нового access.</td></tr>
+      <tr><td><code>POST /api/auth/logout</code></td><td>Завершение текущей сессии.</td></tr>
+      <tr><td><code>GET /api/auth/me</code></td><td>Текущий пользователь и его сессия.</td></tr>
+      <tr><td><code>GET|DELETE /api/auth/sessions</code></td><td>Свои сессии / завершить остальные.</td></tr>
+      <tr><td><code>DELETE /api/auth/sessions/:id</code></td><td>Завершить конкретную свою сессию.</td></tr>
+      <tr><td><code>POST /api/auth/change-password</code></td><td>Смена пароля с проверкой текущего.</td></tr>
+      <tr><td><code>POST /api/auth/forgot-password</code></td><td>Запрос письма восстановления.</td></tr>
+      <tr><td><code>POST /api/auth/reset-password</code></td><td>Установка нового пароля по ключу.</td></tr>
+      <tr><td><code>GET|POST /api/tasks</code></td><td>Список с фильтрами / создание.</td></tr>
+      <tr><td><code>GET|PUT|PATCH|DELETE /api/tasks/:id</code></td><td>Чтение и изменение задачи.</td></tr>
+      <tr><td><code>GET|POST /api/tasks/:id/files</code></td><td>Список / загрузка файла.</td></tr>
+      <tr><td><code>GET|DELETE /api/tasks/:id/files/:fileId</code></td><td>Скачивание / удаление файла.</td></tr>
+      <tr><td><code>GET|POST /api/users</code></td><td>Список / создание пользователя (admin).</td></tr>
+      <tr><td><code>GET|PATCH|DELETE /api/users/:id</code></td><td>Карточка, изменение, удаление (admin).</td></tr>
+      <tr><td><code>POST /api/users/:id/unlock</code></td><td>Снять блокировку подбора (admin).</td></tr>
+      <tr><td><code>GET /api/audit</code></td><td>Журнал аудита (admin).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 11 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">11</span><h1>Валидация входных данных</h1></div>
+    <p class="lead">Валидация построена по принципу allowlist: разрешены только известные поля, только ожидаемых типов и в допустимых границах. Всё остальное отвергается до обращения к бизнес-логике.</p>
+  </div>
+
+  <h2>11.1. Принципы</h2>
+  <ul>
+    <li><strong>Белый список полей.</strong> <code>checkUnknownFields</code> возвращает ошибку на любое лишнее поле. Это блокирует mass assignment: нельзя протащить <code>role</code>, <code>isActive</code> или <code>id</code> в запрос, где их не ждут.</li>
+    <li><strong>Проверка типов.</strong> Строки, числа, boolean и даты проверяются явно. <code>"123"</code> не считается числом там, где ожидается число.</li>
+    <li><strong>Нормализация.</strong> Email обрезается и приводится к нижнему регистру; имя файла очищается от управляющих символов; id приводится к положительному целому.</li>
+    <li><strong>Ограничения длины.</strong> title ≤ 200, name ≤ 100, email ≤ 254, пароль 8–128, поисковый запрос ≤ 100.</li>
+    <li><strong>Единый ответ.</strong> Все ошибки собираются в массив <code>{ field, message }</code> и возвращаются с <code>422</code>.</li>
+  </ul>
+
+  <h2>11.2. Задачи</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:20%">Поле</th><th style="width:22%">Правило</th><th>Пояснение</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td>обязательно при создании и <code>PUT</code>; строка</td><td>После trim не пустая, не длиннее 200 символов.</td></tr>
+      <tr><td><code>status</code></td><td><code>new</code>, <code>in_progress</code>, <code>done</code></td><td>Любое другое значение — <code>422</code>.</td></tr>
+      <tr><td><code>dueDate</code></td><td><code>YYYY-MM-DD</code> или <code>null</code></td><td>Проверяется формат и реальность даты (например, 31 февраля отклоняется).</td></tr>
+      <tr><td><code>ownerId</code></td><td>положительное целое</td><td>Пользователь должен существовать и быть активным. <code>null</code> запрещён.</td></tr>
+      <tr><td><code>PATCH</code></td><td>хотя бы одно поле</td><td>Пустой объект — <code>422</code>. <code>title</code> при частичном обновлении не обязателен.</td></tr>
+    </tbody>
+  </table>
+  <p>Для <code>PUT</code> требуется полный набор: <code>title</code> обязателен, остальные поля принимают значения по умолчанию или текущие. Для <code>PATCH</code> достаточно одного поля. Это соответствует семантике HTTP: <code>PUT</code> заменяет представление, <code>PATCH</code> меняет часть.</p>
+
+  <h2>11.3. Пользователи и роли</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:24%">Поле</th><th>Правило</th></tr></thead>
+    <tbody>
+      <tr><td><code>email</code></td><td>Строка, ≤ 254, соответствует простому regex, уникальна. Нормализуется в lower case.</td></tr>
+      <tr><td><code>name</code></td><td>Строка, после trim не пустая, ≤ 100.</td></tr>
+      <tr><td><code>password</code></td><td>8–128, хотя бы одна буква и одна цифра.</td></tr>
+      <tr><td><code>role</code></td><td>Только <code>admin</code>, <code>manager</code>, <code>user</code>.</td></tr>
+      <tr><td><code>isActive</code></td><td>Строго boolean, не строка <code>"false"</code>.</td></tr>
+      <tr><td><code>PATCH /api/users/:id</code></td><td>Хотя бы одно из полей: <code>name</code>, <code>role</code>, <code>isActive</code>, <code>password</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>11.4. Идентификаторы и query-параметры</h2>
+  <p><code>parseId</code> принимает только положительное целое в десятичной записи. <code>0</code>, <code>-1</code>, <code>1.5</code>, <code>abc</code> и огромные значения отклоняются с <code>400</code>. Фильтр <code>status</code> в задачах и <code>role</code> в пользователях проверяется по тем же допустимым значениям, что и БД. Поиск <code>q</code>/<code>search</code> ограничен 100 символами, чтобы не выполнять дорогие запросы на огромных строках.</p>
+
+  <h2>11.5. Почему 422, а не 400</h2>
+  <p><code>400 Bad Request</code> означает, что запрос синтаксически некорректен: битый JSON, неверный id, отсутствующий обязательный заголовок. <code>422 Unprocessable Content</code> означает, что синтаксис верный, но данные не прошли бизнес-проверку: пустой title, слабый пароль, неизвестная роль. Такое разделение помогает клиенту понять, что именно исправлять, и соответствует общей практике REST.</p>
+</div>
+
+<!-- ==================== 12 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">12</span><h1>Задачи и файлы</h1></div>
+    <p class="lead">Задачи — основная предметная сущность. В ЛР3 у них появился владелец, а доступ стал проверяться не только по роли, но и по конкретной записи. Файлы привязаны к задаче и наследуют её права.</p>
+  </div>
+
+  <h2>12.1. Операции</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:18%">Метод</th><th style="width:35%">Маршрут</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET</code></td><td><code>/api/tasks?status=&amp;q=</code></td><td>Список с фильтром по статусу и поиском по title; сортировка по сроку.</td></tr>
+      <tr><td><code>POST</code></td><td><code>/api/tasks</code></td><td><code>201</code>, <code>Location</code>, созданная задача с владельцем и файлами.</td></tr>
+      <tr><td><code>GET</code></td><td><code>/api/tasks/:id</code></td><td>Одна задача или <code>404</code>/<code>403</code>.</td></tr>
+      <tr><td><code>PUT</code></td><td><code>/api/tasks/:id</code></td><td>Полное обновление, <code>title</code> обязателен.</td></tr>
+      <tr><td><code>PATCH</code></td><td><code>/api/tasks/:id</code></td><td>Частичное обновление, например только <code>status</code>.</td></tr>
+      <tr><td><code>DELETE</code></td><td><code>/api/tasks/:id</code></td><td><code>204</code>; файлы задачи и записи о них удаляются.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>12.2. Проверка доступа</h2>
+  <p>Сначала <code>authenticate</code> подтверждает личность, затем <code>requireTaskAccess</code> проверяет владельца. Для роли <code>user</code> чужая задача даёт <code>403</code>, отсутствующая — <code>404</code>. Менеджер и администратор проходят проверку для любой задачи. Это предотвращает горизонтальное расширение доступа: зная id, пользователь не прочитает чужую запись.</p>
+
+  <h2>12.3. Загрузка файлов</h2>
+  <ol class="steps">
+    <li>Клиент отправляет <code>multipart/form-data</code>, поле <code>file</code>. Другие поля и несколько файлов запрещены.</li>
+    <li><code>requireMultipart</code> проверяет Content-Type, иначе <code>415</code>.</li>
+    <li>Multer держит файл в памяти с лимитом 10 МБ. Превышение даёт <code>413</code>, пустой файл — <code>400</code>.</li>
+    <li><code>fileFilter</code> требует одновременно допустимый MIME и допустимое расширение. Это защита от переименованного исполняемого файла.</li>
+    <li>Оригинальное имя очищается: убираются пути, управляющие символы, ограничивается длина. На диск файл пишется под именем <code>UUID.ext</code> с флагом <code>wx</code> — случайно не перезаписать существующий.</li>
+    <li>Метаданные пишутся в <code>files</code>; при ошибке вставки файл удаляется с диска.</li>
+    <li>Скачивание и удаление снова проверяют доступ к задаче и принадлежность файла этой задаче.</li>
+  </ol>
+
+  <h2>12.4. Разрешённые типы</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>Изображения</h4>
+      <p><code>png</code>, <code>jpeg</code>, <code>gif</code>, <code>webp</code></p>
+    </div>
+    <div class="card">
+      <h4>Документы</h4>
+      <p><code>pdf</code>, <code>txt</code>, <code>csv</code>, <code>doc</code>, <code>docx</code>, <code>xls</code>, <code>xlsx</code></p>
+    </div>
+    <div class="card">
+      <h4>Архивы</h4>
+      <p><code>zip</code> (<code>application/zip</code>, <code>application/x-zip-compressed</code>)</p>
+    </div>
+    <div class="card">
+      <h4>Лимиты</h4>
+      <p>10 МБ на файл, 1 файл за запрос, 5 полей формы.</p>
+    </div>
+  </div>
+
+  <h2>12.5. Что происходит при удалении</h2>
+  <p>При удалении задачи сначала собираются все её файлы, затем удаляется строка задачи. Благодаря <code>ON DELETE CASCADE</code> записи <code>files</code> исчезают вместе с ней, а физические файлы удаляются отдельно через <code>removeFileFromDisk</code>. Если файл уже отсутствует, ошибка <code>ENOENT</code> игнорируется, а не ломает запрос.</p>
+  <div class="callout">
+    <p><strong>Про безопасность файлов.</strong> Приложение не исполняет загруженные файлы и не отдаёт их как HTML. MIME и расширение проверяются, имя на диске случайное, доступ к скачиванию — только после проверки прав. Для production дополнительно стоит вынести файлы в объектное хранилище, проверять сигнатуры и ограничивать суммарный объём.</p>
+  </div>
+</div>
+
+<!-- ==================== 13 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">13</span><h1>Аудит и логирование</h1></div>
+    <p class="lead">В проекте два разных механизма наблюдаемости. Журнал аудита отвечает на вопрос «кто что сделал», а структурные логи — «что происходило с сервисом». Секреты не попадают ни туда, ни туда.</p>
+  </div>
+
+  <h2>13.1. Журнал аудита</h2>
+  <p>Таблица <code>audit_log</code> хранит событие, пользователя, email, IP, User-Agent, <code>request_id</code> и JSON-детали. Запись выполняется из маршрутов после успешных действий и отказов, которые важны для разбора инцидентов.</p>
+  <table class="table-compact">
+    <thead><tr><th style="width:42%">Событие</th><th>Смысл</th></tr></thead>
+    <tbody>
+      <tr><td><code>auth.login.success</code></td><td>Успешный вход, sessionId, IP, User-Agent.</td></tr>
+      <tr><td><code>auth.login.failure</code></td><td>Неверный пароль или неизвестный email, причина, блокировка.</td></tr>
+      <tr><td><code>auth.login.locked</code></td><td>Попытка входа в заблокированный аккаунт.</td></tr>
+      <tr><td><code>auth.login.denied</code></td><td>Аккаунт заблокирован администратором.</td></tr>
+      <tr><td><code>auth.register</code> / <code>auth.register.failed</code></td><td>Создание учётной записи или отказ из-за занятого email.</td></tr>
+      <tr><td><code>auth.refresh.success</code> / <code>failure</code> / <code>reuse</code></td><td>Ротация ключа, отказ, обнаружение повторного использования.</td></tr>
+      <tr><td><code>auth.logout</code>, <code>auth.session.revoked</code>, <code>auth.sessions.revoked_others</code></td><td>Завершение сессий.</td></tr>
+      <tr><td><code>auth.password.changed</code>, <code>reset_requested</code>, <code>reset</code>, <code>reset_failed</code></td><td>Работа с паролем.</td></tr>
+      <tr><td><code>user.created</code>, <code>updated</code>, <code>deleted</code>, <code>unlocked</code>, <code>sessions_revoked</code></td><td>Административные действия.</td></tr>
+      <tr><td><code>task.created</code>, <code>updated</code>, <code>deleted</code></td><td>Изменения задач с ownerId.</td></tr>
+      <tr><td><code>file.uploaded</code>, <code>file.downloaded</code>, <code>file.deleted</code></td><td>Работа с файлами.</td></tr>
+    </tbody>
+  </table>
+  <p>Журнал доступен только администратору: <code>GET /api/audit</code>. В клиенте это раздел «Журнал» с фильтрами по событию и пользователю. Рядовой пользователь не видит чужих действий.</p>
+
+  <h2>13.2. Структурированные логи</h2>
+  <p>Каждое событие — одна JSON-строка. Пример access-log:</p>
+  <pre>{"time":"...","level":"info","msg":"request",
+ "requestId":"...","method":"POST","path":"/api/tasks",
+ "status":201,"durationMs":12.4,"ip":"172.18.0.1","userId":3}</pre>
+  <p><code>requestContext</code> присваивает <code>req.id</code>: берёт входящий <code>X-Request-ID</code>, если он похож на безопасный идентификатор, иначе генерирует UUID. Тот же id возвращается в ответе и попадает в <code>problem+json</code>, поэтому по жалобе пользователя можно найти конкретный запрос.</p>
+
+  <h2>13.3. Редактирование секретов</h2>
+  <p>Логгер рекурсивно обходит объект и заменяет значения ключей, похожих на секреты: <code>password</code>, <code>currentPassword</code>, <code>newPassword</code>, <code>token</code>, <code>accessToken</code>, <code>refreshToken</code>, <code>authorization</code>, <code>cookie</code>, <code>secret</code>, <code>passwordHash</code>. Глубина ограничена, циклические ссылки и <code>Error</code> обрабатываются отдельно.</p>
+  <div class="callout ok">
+    <p><strong>Это проверяется тестом.</strong> В <code>auth.test.js</code> есть тест «учётные данные не попадают в журнал аудита»: после входа и ошибок входа в <code>audit_log</code> не должно быть пароля. Для логов действует отдельная редакция на уровне логгера.</p>
+  </div>
+
+  <h2>13.4. Уровни и поведение</h2>
+  <ul>
+    <li><code>debug</code> — подробности для разработки;</li>
+    <li><code>info</code> — старт сервера, успешные запросы, отправка письма;</li>
+    <li><code>warn</code> — отказы 4xx, неудачный вход, истёкший ключ;</li>
+    <li><code>error</code> — 5xx, сбой отправки письма, ошибка файловой системы.</li>
+  </ul>
+  <p>В тестах уровень по умолчанию <code>error</code>, чтобы вывод не засорялся. В production — <code>info</code>. Уровень задаётся переменной <code>LOG_LEVEL</code>.</p>
+</div>
+
+<!-- ==================== 14 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">14</span><h1>Клиентское SPA</h1></div>
+    <p class="lead">Клиент — один HTML-файл, один CSS и один JS без сборщика. Это осознанно: проект легко открыть, проверить и показать, а зависимости сведены к минимуму.</p>
+  </div>
+
+  <h2>14.1. Маршруты</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:34%">Hash</th><th>Экран</th><th>Доступ</th></tr></thead>
+    <tbody>
+      <tr><td><code>#/tasks</code></td><td>Список задач с фильтрами</td><td>вход</td></tr>
+      <tr><td><code>#/tasks/new</code></td><td>Создание задачи</td><td>вход</td></tr>
+      <tr><td><code>#/tasks/:id</code></td><td>Карточка задачи и файлы</td><td>вход + доступ к задаче</td></tr>
+      <tr><td><code>#/tasks/:id/edit</code></td><td>Редактирование</td><td>вход + доступ к задаче</td></tr>
+      <tr><td><code>#/login</code></td><td>Вход</td><td>без входа</td></tr>
+      <tr><td><code>#/register</code></td><td>Регистрация</td><td>без входа</td></tr>
+      <tr><td><code>#/forgot-password</code></td><td>Запрос восстановления</td><td>без входа</td></tr>
+      <tr><td><code>#/reset-password?token=</code></td><td>Новый пароль по ключу</td><td>без входа</td></tr>
+      <tr><td><code>#/users</code></td><td>Пользователи, роли, блокировка, сеансы</td><td>admin</td></tr>
+      <tr><td><code>#/audit</code></td><td>Журнал аудита</td><td>admin</td></tr>
+    </tbody>
+  </table>
+  <p>Hash-маршрутизация выбрана потому, что не требует настройки fallback на сервере: любой путь после <code>#</code> обрабатывается браузером. nginx отдаёт <code>index.html</code>, а клиент сам решает, что показать.</p>
+
+  <h2>14.2. Состояние и токены</h2>
+  <p>В <code>state</code> хранятся пользователь, access-ключ, флаг загрузки и <code>refreshPromise</code>. Access-ключ живёт <strong>только в памяти</strong>: после перезагрузки страницы его нет, и клиент восстанавливает сессию через refresh-cookie.</p>
+  <ul>
+    <li><code>localStorage</code> и <code>sessionStorage</code> для токенов не используются;</li>
+    <li>refresh-cookie <code>HttpOnly</code>, поэтому JS её не читает;</li>
+    <li>при старте вызывается <code>refreshSession()</code>, который делает <code>POST /api/auth/refresh</code>;</li>
+    <li>если refresh недействителен, показывается экран входа.</li>
+  </ul>
+
+  <h2>14.3. Автоматическое обновление</h2>
+  <p>Функция <code>api()</code> добавляет <code>Authorization</code>, обрабатывает JSON и ошибки. Если сервер вернул <code>401</code> и запрос был авторизованным, клиент один раз вызывает refresh и повторяет исходный запрос.</p>
+  <ol class="steps">
+    <li>Одновременные запросы не запускают несколько refresh: <code>refreshPromise</code> переиспользуется.</li>
+    <li>После успешного refresh новый access сохраняется в памяти, исходный запрос повторяется.</li>
+    <li>Если refresh вернул ошибку, состояние очищается, пользователь перенаправляется на <code>#/login</code>.</li>
+    <li>Защита от гонки маршрутов: <code>routeToken</code> увеличивается при каждой навигации, устаревший ответ не перерисовывает экран.</li>
+  </ol>
+
+  <h2>14.4. Безопасность отображения</h2>
+  <p>Данные вставляются в HTML через <code>escapeHtml</code>, поэтому имя задачи, email или User-Agent не могут внедрить тег. Тексты ошибок также экранируются. Пароли не сохраняются в состоянии и не пишутся в консоль. Формы блокируют повторную отправку на время запроса.</p>
+  <div class="callout warn">
+    <p><strong>Честная оговорка про CSP.</strong> В приложении нет полноценной Content-Security-Policy: инлайн-стили и простая архитектура затрудняют её строгую настройку. Для учебного проекта основная защита — экранирование и отсутствие хранения токенов в доступных скриптам местах. В production CSP нужно добавить отдельной задачей.</p>
+  </div>
+
+  <h2>14.5. Что изменилось после удаления «Подключений»</h2>
+  <ul>
+    <li>из верхнего меню убран пункт «Подключения»;</li>
+    <li>удалены функции <code>renderSessions</code>, <code>sessionsHtml</code>, <code>sessionCardHtml</code> и обработчики отзыва своей сессии;</li>
+    <li>удалена форма смены пароля, которая была частью этого экрана; API <code>change-password</code> сохранён;</li>
+    <li>в «Пользователях» осталась кнопка завершения всех сеансов пользователя;</li>
+    <li>версия ассетов поднята до <code>app.js?v=4</code> и <code>styles.css?v=4</code>.</li>
+  </ul>
+  <p>Если после обновления виден старый интерфейс, нужна жёсткая перезагрузка <code>Ctrl+Shift+R</code>: браузер мог закешировать прежний <code>app.js</code>.</p>
+</div>
+
+<!-- ==================== 15 ==================== -->
+<div class="section">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">15</span><h1>Тесты и CI</h1></div>
+    <p class="lead">Проект проверяется интеграционными тестами: они поднимают приложение, работают с настоящей SQLite во временном каталоге и проходят полные HTTP-сценарии. Всего 32 теста, все проходят.</p>
+  </div>
+
+  <h2>15.1. Состав</h2>
+  <table>
+    <thead><tr><th style="width:26%">Файл</th><th class="center" style="width:12%">Тестов</th><th>Что покрыто</th></tr></thead>
+    <tbody>
+      <tr><td><code>auth.test.js</code></td><td class="center">16</td><td>health, 401, одинаковый ответ при ошибке входа, блокировка после 5 попыток, успешный вход и cookie, регистрация, запрет роли admin, ротация refresh и reuse, logout, свои сессии, смена пароля, 400/415, 404 problem+json, Origin 403, отсутствие пароля в аудите.</td></tr>
+      <tr><td><code>rbac.test.js</code></td><td class="center">9</td><td>видимость задач по ролям, назначение владельца, защита админ-маршрутов, создание/блокировка/удаление пользователей, валидация задачи, 400/404/405, файлы и MIME/размер, сессии администратора, аудит.</td></tr>
+      <tr><td><code>password-reset.test.js</code></td><td class="center">7</td><td>нейтральный ответ для неизвестного email, смена пароля и отзыв сессий, инвалидация предыдущего ключа, истёкший ключ, слабый пароль, снятие блокировки, rate limit.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>15.2. Как запускаются</h2>
+  <pre><span class="c"># из каталога lab3/server</span>
+npm ci
+npm run lint        <span class="c"># ESLint для src и test</span>
+npm run lint:client <span class="c"># node --check client/public/app.js</span>
+npm test            <span class="c"># 32 интеграционных теста</span>
+npm run check       <span class="c"># всё вместе</span></pre>
+  <p>Тесты используют <code>node:test</code> и <code>supertest</code>, выполняются последовательно (<code>--test-concurrency=1</code>), чтобы не мешать общей временной БД. Для каждого прогона создаётся отдельный каталог данных; после завершения он удаляется.</p>
+
+  <h2>15.3. CI</h2>
+  <p>В <code>.github/workflows/ci.yml</code> два задания:</p>
+  <ol>
+    <li><strong>quality</strong> — Node 22, <code>npm ci</code>, <code>npm run lint</code>, <code>npm test</code>;</li>
+    <li><strong>docker</strong> — после успешного quality, <code>docker compose build</code>.</li>
+  </ol>
+  <p>Это значит, что pull request не пройдёт, если сломан линтер, тест или сборка контейнеров. CI не запускает сами контейнеры, но проверяет, что образы собираются.</p>
+
+  <h2>15.4. Что тесты не покрывают</h2>
+  <ul>
+    <li>UI-взаимодействие в браузере — проверяется вручную;</li>
+    <li>нагрузочное тестирование и поведение при нескольких экземплярах API;</li>
+    <li>доставку реального SMTP-письма — в тестах используется outbox/JSON-транспорт;</li>
+    <li>полноценный аудит безопасности и pen-test.</li>
+  </ul>
+  <p>На защите это стоит сказать честно: тесты подтверждают контракт API и ключевые сценарии, но не заменяют ручную проверку интерфейса и эксплуатационное тестирование.</p>
+</div>
+
+<!-- ==================== 16 ==================== -->
+<div class="section br">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">16</span><h1>Вероятные вопросы на защите</h1></div>
+    <p class="lead">Ниже — короткие ответы, которые можно произнести вслух. Они опираются на фактический код, а не на общие рассуждения.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">1. Почему вы не использовали JWT?</div>
+    <p class="a">Потому что требуется мгновенный отзыв сессий и контроль подключений. JWT проверяется по подписи и остаётся валидным до истечения срока; чтобы отозвать его досрочно, всё равно нужен серверный список. Мы выбрали opaque-токен: случайная строка, в БД только SHA-256-хеш. Это даёт мгновенный отзыв, проверку активности пользователя, учёт IP и User-Agent, а также простое обнаружение повторного использования refresh-ключа.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">2. Почему access-ключ хранится в памяти, а не в localStorage?</div>
+    <p class="a">localStorage доступен любому JavaScript на странице, поэтому XSS сразу украл бы долгоживущий токен. Access живёт 15 минут и хранится только в переменной состояния. Refresh лежит в HttpOnly-cookie: скрипт не может её прочитать. После перезагрузки клиент восстанавливает access через refresh.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">3. Почему refresh-cookie имеет Path=/api/auth?</div>
+    <p class="a">Чтобы cookie не отправлялась на <code>/api/tasks</code> и другие ресурсы. Она нужна только для <code>refresh</code>, <code>logout</code> и управления сессиями. Чем уже область отправки, тем меньше риск случайной утечки.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">4. Как защищены refresh-ключи при компрометации?</div>
+    <p class="a">Каждый refresh одноразовый. При обновлении старый помечается <code>rotated_at</code>, создаётся новый. Если старый ключ предъявят повторно, сервер считает это кражей и отзывает все сессии пользователя, а событие <code>auth.refresh.reuse</code> пишет в аудит. Даже если атакующий успел первым, легитимный клиент своим следующим запросом вызовет обнаружение, и обе сессии будут завершены.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">5. Почему для паролей scrypt, а для токенов SHA-256?</div>
+    <p class="a">Пароль имеет низкую энтропию, поэтому нужен медленный KDF с солью — scrypt. Токен — это 32–48 случайных байт; перебирать его бессмысленно даже с быстрым хешем. Зато SHA-256 детерминирован и позволяет искать токен по уникальному индексу за O(log n), не храня сам токен.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">6. Почему параметры scrypt именно такие?</div>
+    <p class="a">N=16384, r=8, p=1 дают примерно 16 МБ памяти и десятки миллисекунд на проверку — достаточно, чтобы массовый перебор был дорогим, но сервер не подвисал. maxmem выставлен в 64 МБ. Параметры хранятся в строке хеша, поэтому их можно повысить в будущем, не ломая старые пароли.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">7. Как предотвращается перечисление пользователей?</div>
+    <p class="a">Три меры: одинаковый текст ошибки для неверного пароля и неизвестного email; выполнение scrypt над dummy-хешем для неизвестного пользователя, чтобы выровнять время; нейтральный <code>202</code> при запросе восстановления. Наружу не выходит, существует ли аккаунт.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">8. Что будет после пяти неверных паролей?</div>
+    <p class="a">Пятая ошибка выставляет <code>locked_until</code> на 15 минут и возвращает <code>429</code> с <code>Retry-After</code>. Все последующие попытки, даже с правильным паролем, отклоняются до истечения блокировки. Счётчики хранятся в БД и переживают перезапуск. Администратор может снять блокировку через <code>/api/users/:id/unlock</code>, а восстановление пароля снимает её автоматически.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">9. Нельзя ли заблокировать чужой аккаунт, зная email?</div>
+    <p class="a">Да, это известный trade-off. Злоумышленник может на 15 минут заблокировать известный ему аккаунт. Смягчения: короткая автоматическая разблокировка, IP-лимит на вход, возможность администратора снять блокировку и восстановление пароля. Полностью убрать этот риск можно только ценой ослабления защиты от подбора; мы выбрали баланс в пользу защиты.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">10. Почему лимиты по IP хранятся в памяти?</div>
+    <p class="a">Для учебного проекта этого достаточно: один процесс API, простая реализация, нет внешних зависимостей. Ограничение честно указано: при перезапуске счётчики обнуляются, а при нескольких экземплярах каждый считает отдельно. Для production нужен Redis или лимиты на уровне nginx/API-gateway.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">11. Чем 401 отличается от 403?</div>
+    <p class="a"><code>401</code> — сервер не знает, кто вы: нет токена, он истёк или сессия отозвана. Ответ содержит <code>WWW-Authenticate</code>. <code>403</code> — вы опознаны, но прав недостаточно: чужая задача, не-admin в административном разделе, недоверенный Origin. Клиент по <code>401</code> пробует refresh, по <code>403</code> показывает отказ.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">12. Почему при валидации 422, а не 400?</div>
+    <p class="a"><code>400</code> — синтаксическая ошибка: битый JSON, неверный id. <code>422</code> — синтаксис верный, но данные не прошли бизнес-проверку: пустой title, слабый пароль, неизвестная роль. Такой контракт точнее и удобнее клиенту.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">13. Что такое problem+json и зачем он нужен?</div>
+    <p class="a">Это стандарт RFC 9457 для описания ошибок HTTP API. В теле есть <code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>, <code>instance</code> и <code>requestId</code>, а при валидации — массив <code>errors</code> с полями. Клиент получает единый предсказуемый формат вместо разных HTML-страниц и произвольного текста.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">14. Как защищаетесь от CSRF?</div>
+    <p class="a">Три слоя: refresh-cookie с <code>SameSite=Strict</code>; проверка <code>Origin</code> для всех изменяющих методов; access-ключ в <code>Authorization</code>, а не в cookie. Даже если браузер отправит cookie, запрос с чужого origin получит <code>403</code>. Запросы без <code>Origin</code> пропускаются для CLI и серверных клиентов.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">15. Как обеспечивается разграничение доступа к задачам?</div>
+    <p class="a">Двумя уровнями. <code>authenticate</code> подтверждает личность и активность пользователя. Затем <code>requireTaskAccess</code> сравнивает <code>owner_id</code> с <code>req.user.id</code>: для роли <code>user</code> чужая задача даёт <code>403</code>, отсутствующая — <code>404</code>. Менеджер и администратор проходят проверку для любой задачи. Список задач для <code>user</code> сразу строится запросом <code>WHERE owner_id = ?</code>, поэтому чужие записи даже не попадают в выборку.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">16. Может ли менеджер назначить задачу другому менеджеру?</div>
+    <p class="a">Да. В <code>resolveOwnerId</code> ограничение действует только для роли <code>user</code>: он может назначить задачу только себе. Менеджер и администратор могут выбрать любого активного пользователя. Это фактическое поведение кода; если требуется более строгая политика, её нужно добавить отдельно.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">17. Почему публичная регистрация всегда создаёт user?</div>
+    <p class="a">Иначе любой желающий мог бы выдать себе admin. Роль — привилегированное поле: её задаёт только администратор, при создании пользователя через <code>POST /api/users</code> или при смене через <code>PATCH /api/users/:id</code>. В обработчике регистрации роль <code>user</code> задана жёстко, а неизвестные поля вроде <code>role</code> отвергаются валидатором.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">18. Как защищены загружаемые файлы?</div>
+    <p class="a">Одновременная проверка MIME и расширения, лимит 10 МБ, запрет пустых файлов, очистка оригинального имени от путей и управляющих символов, случайное UUID-имя на диске с флагом <code>wx</code>, проверка прав при скачивании и удалении. Файлы не исполняются и не отдаются как HTML.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">19. Что произойдёт с файлами при удалении задачи?</div>
+    <p class="a">Записи в <code>files</code> удалятся каскадно вместе с задачей, а физические файлы будут удалены отдельно по списку <code>stored_name</code>. Если файл уже отсутствует, <code>ENOENT</code> игнорируется и запрос не падает.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">20. Зачем два журнала: audit_log и JSON-логи?</div>
+    <p class="a">Это разные задачи. <code>audit_log</code> — предметный журнал действий: кто, что, когда, с какого IP. Он доступен администратору в интерфейсе и нужен для разбора инцидентов. JSON-логи — эксплуатационные: запросы, коды, длительность, ошибки. Они идут в stdout и удобны для сборщиков логов. Секреты редактируются в обоих механизмах.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">21. Как найти конкретный запрос по жалобе пользователя?</div>
+    <p class="a">Каждый ответ содержит <code>X-Request-ID</code>, он же есть в <code>requestId</code> ошибки и в audit_log. По этому id можно найти access-log с методом, путём, статусом, длительностью, IP и userId. Если клиент прислал свой <code>X-Request-ID</code> безопасного формата, он сохраняется.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">22. Что будет, если БД утечёт?</div>
+    <p class="a">Пароли останутся scrypt-хешами с индивидуальной солью — их массовый перебор дорог. Access и refresh хранятся только как SHA-256-хеши, поэтому напрямую использовать их нельзя. Ключи восстановления тоже хешированы. Но email, имена, IP и содержимое задач окажутся раскрыты, поэтому утечка всё равно считается инцидентом.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">23. Почему нельзя переиспользовать access после logout?</div>
+    <p class="a">При выходе выставляется <code>revoked_at</code> у сессии, а <code>authenticate</code> ищет только строки с <code>revoked_at IS NULL</code>. Даже если у атакующего остался старый access-ключ, он получит <code>401</code> немедленно, не дожидаясь 15-минутного истечения.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">24. Что происходит при смене пароля?</div>
+    <p class="a">Сервер проверяет текущий пароль, обновляет <code>password_hash</code> и отзывает все сессии, кроме текущей. Это не даёт украденному refresh-ключу сохранить доступ после того, как владелец заметил проблему и сменил пароль. При восстановлении по email отзываются все сессии, включая текущую.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">25. Как масштабировать решение?</div>
+    <p class="a">API уже почти stateless: сессии в общей БД, файлы в volume. Для нескольких экземпляров нужно вынести rate limit в Redis, перевести SQLite на PostgreSQL и файлы — в S3-совместимое хранилище, а также настроить общий <code>APP_ORIGIN</code> и балансировку. Логика токенов и RBAC при этом не меняется.</p>
+  </div>
+
+  <div class="qa">
+    <div class="q">26. Какие ограничения у текущей реализации?</div>
+    <p class="a">Нет CSP, rate limit в памяти, SQLite рассчитан на один узел, email-доставка учебная через MailHog, UI-тесты отсутствуют. Часть этих ограничений осознанна для лабораторной; на защите лучше назвать их самому, чем ждать встречного вопроса.</p>
+  </div>
+</div>
+
+<!-- ==================== 17 ==================== -->
+<div class="section br">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">17</span><h1>Чек-лист демонстрации</h1></div>
+    <p class="lead">Ниже — сценарий на 7–10 минут. Каждый пункт можно показать в браузере или через API; рядом указано, что должно получиться.</p>
+  </div>
+
+  <h2>17.1. Подготовка</h2>
+  <ul class="check">
+    <li><b>Контейнеры запущены.</b> <code>docker compose ps</code> показывает <code>lab3-api</code>, <code>lab3-web</code> и <code>lab3-mailhog</code> в статусе Up; API healthy.</li>
+    <li><b>Страница открыта.</b> <code>http://localhost:3000</code>, желательно после <code>Ctrl+Shift+R</code>, чтобы не взять старый <code>app.js</code>.</li>
+    <li><b>MailHog открыт.</b> <code>http://localhost:8025</code> в соседней вкладке.</li>
+    <li><b>Демо-учётки под рукой.</b> admin / manager / user, пароли из раздела 18.3.</li>
+  </ul>
+
+  <h2>17.2. Сценарий показа</h2>
+  <ol class="steps">
+    <li><strong>Вход и роль.</strong> Войти как <code>admin@example.com</code>. В верхней панели видно имя, аватар, «Роль: Администратор» и кнопку «Выйти». В меню — «Задачи», «Пользователи», «Журнал», без «Подключений».</li>
+    <li><strong>Регистрация.</strong> Выйти, открыть <code>#/register</code>, создать нового пользователя. После регистрации происходит авто-вход, роль — «Пользователь». Попытка указать роль admin через API даёт <code>422</code>.</li>
+    <li><strong>Изоляция задач.</strong> Под новым пользователем создать задачу. Войти как <code>manager@example.com</code> — видны все задачи. Вернуться под новым пользователем — видна только своя. Попробовать открыть чужую по прямому id — <code>403</code>/<code>404</code>.</li>
+    <li><strong>Административные действия.</strong> Под admin открыть «Пользователи», сменить роль новому пользователю, заблокировать его. Проверить, что вход заблокированного даёт <code>403</code>, а его сессии завершены.</li>
+    <li><strong>Защита от подбора.</strong> Войти с неверным паролем 5 раз подряд. На пятый раз — <code>429</code> с сообщением о блокировке. Показать, что правильный пароль тоже пока не пускает. Снять блокировку кнопкой в «Пользователях» или через <code>/unlock</code>.</li>
+    <li><strong>Восстановление пароля.</strong> Выйти, открыть «Забыли пароль?», ввести <code>user@example.com</code>. Ответ нейтральный. В MailHog появилось письмо; перейти по ссылке, задать новый пароль. Старый пароль больше не работает, все сессии пользователя завершены.</li>
+    <li><strong>Контроль подключений через API.</strong> Под admin выполнить <code>GET /api/sessions</code> — список активных сессий с IP и User-Agent. Завершить сеансы пользователя через <code>DELETE /api/users/:id/sessions</code>; его следующий запрос получает <code>401</code>.</li>
+    <li><strong>Ошибки и заголовки.</strong> Показать <code>GET /api/unknown</code> — <code>404</code> в <code>application/problem+json</code> с <code>requestId</code>. Показать <code>POST /api/health</code> — <code>405</code> с <code>Allow</code>. Показать <code>415</code> при неверном Content-Type.</li>
+    <li><strong>Аудит.</strong> Под admin открыть «Журнал»: видны входы, ошибки, изменения задач и пользователей, IP и время. Убедиться, что паролей в журнале нет.</li>
+    <li><strong>Файлы.</strong> Загрузить PNG или PDF в задачу, скачать, попробовать файл неподдерживаемого типа — <code>415</code>, файл больше 10 МБ — <code>413</code>.</li>
+  </ol>
+</div>
+
+<!-- ==================== 18 ==================== -->
+<div class="section br">
+  <div class="section-start">
+  <div class="section-head"><span class="section-num">18</span><h1>Инструкция по запуску</h1></div>
+    <p class="lead">Основной способ — Docker Compose. Он поднимает API, nginx и MailHog одной командой. Ниже также описан локальный запуск без Docker, проверка тестов и сброс данных.</p>
+  </div>
+
+  <h2>18.1. Что нужно</h2>
+  <ul>
+    <li><strong>Docker Desktop</strong> с Docker Compose v2 (проверка: <code>docker compose version</code>).</li>
+    <li>Свободные порты <strong>3000</strong> (приложение) и <strong>8025</strong> (MailHog).</li>
+    <li>Для локального запуска без Docker — <strong>Node.js 22+</strong> и npm.</li>
+    <li>Каталог проекта: <code>C:\Users\User\Desktop\sem7\СПП\lab3</code>.</li>
+  </ul>
+
+  <h2>18.2. Быстрый запуск в Docker</h2>
+  <pre><span class="c"># Перейти в каталог лабораторной</span>
+cd C:\Users\User\Desktop\sem7\СПП\lab3
+
+<span class="c"># Собрать и запустить все сервисы в фоне</span>
+docker compose up -d --build
+
+<span class="c"># Проверить состояние</span>
+docker compose ps
+
+<span class="c"># Проверить API</span>
+Invoke-RestMethod http://localhost:3000/api/health</pre>
+  <p>Ожидаемый результат <code>docker compose ps</code>: <code>lab3-api</code> — Up (healthy), <code>lab3-web</code> — Up (healthy), <code>lab3-mailhog</code> — Up. Команда <code>health</code> возвращает JSON со <code>status: ok</code>, именем базы, uptime и версией.</p>
+  <table class="table-compact">
+    <thead><tr><th style="width:34%">Адрес</th><th>Что открывается</th></tr></thead>
+    <tbody>
+      <tr><td><code>http://localhost:3000</code></td><td>SPA «Список задач»</td></tr>
+      <tr><td><code>http://localhost:3000/api/health</code></td><td>Проверка API</td></tr>
+      <tr><td><code>http://localhost:8025</code></td><td>MailHog: письма восстановления</td></tr>
+    </tbody>
+  </table>
+
+  <h2>18.3. Демонстрационные учётные записи</h2>
+  <p>Создаются автоматически при первом старте, если <code>SEED_DEMO_USERS=true</code> (значение по умолчанию в compose) и <strong>таблица <code>users</code> пуста</strong>. Функция <code>seedDemoUsers</code> проверяет <code>COUNT(*) FROM users</code> и при наличии хотя бы одной записи ничего не делает — поэтому после удаления одного демо-пользователя остальные повторно не создаются, а после <code>down -v</code> набор появляется снова.</p>
+  <table>
+    <thead><tr><th style="width:38%">Email</th><th style="width:22%">Пароль</th><th>Роль</th></tr></thead>
+    <tbody>
+      <tr><td><code>admin@example.com</code></td><td><code>Admin123!</code></td><td>Администратор — пользователи, аудит, все задачи и сессии</td></tr>
+      <tr><td><code>manager@example.com</code></td><td><code>Manager123!</code></td><td>Менеджер — все задачи, назначение владельцев</td></tr>
+      <tr><td><code>user@example.com</code></td><td><code>User123!</code></td><td>Пользователь — только свои задачи</td></tr>
+      <tr><td><code>user2@example.com</code></td><td><code>User123!</code></td><td>Второй пользователь — удобно для проверки изоляции</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <p><strong>Смените пароли вне учебного стенда.</strong> Эти учётные записи созданы для демонстрации и записаны в исходниках. В реальном развёртывании <code>SEED_DEMO_USERS</code> нужно выключить, а пароли задавать через защищённый канал.</p>
+  </div>
+
+  <h2>18.4. Логи и управление</h2>
+  <pre><span class="c"># Логи API в реальном времени</span>
+docker compose logs -f api
+
+<span class="c"># Логи веб-сервера</span>
+docker compose logs -f web
+
+<span class="c"># Перезапустить только API</span>
+docker compose restart api
+
+<span class="c"># Остановить, сохранив данные</span>
+docker compose down
+
+<span class="c"># Остановить и удалить БД, файлы и письма</span>
+docker compose down -v</pre>
+  <p>После <code>down -v</code> следующий запуск создаст чистую базу и заново загрузит демо-учётки. Это удобно перед защитой, если в данных накопились эксперименты.</p>
+
+  <h2>18.5. Локальный запуск без Docker</h2>
+  <p>API умеет сам раздавать SPA из <code>client/public</code>, поэтому отдельный веб-сервер не нужен. База и загрузки по умолчанию окажутся в <code>server/data</code> и <code>server/uploads</code>.</p>
+  <pre><span class="c"># 1. Перейти в сервер</span>
+cd C:\Users\User\Desktop\sem7\СПП\lab3\server
+
+<span class="c"># 2. Установить зависимости (Node.js 22+)</span>
+npm ci
+
+<span class="c"># 3. Запустить с автоперезагрузкой</span>
+npm run dev
+
+<span class="c"># либо обычный запуск</span>
+npm start</pre>
+  <p>Открыть <code>http://localhost:3000</code>. По умолчанию <code>NODE_ENV=development</code>, <code>SEED_DEMO_USERS=true</code>, SMTP не задан. Письма восстановления в этом режиме не отправляются наружу, а печатаются в консоль как <code>mail.dev_outbox</code> — ссылку можно скопировать оттуда.</p>
+  <p>Чтобы подключить локальный SMTP, задайте переменные перед запуском (PowerShell):</p>
+  <pre>$env:SMTP_HOST="localhost"
+$env:SMTP_PORT="1025"
+$env:MAIL_FROM="Список задач &lt;no-reply@lab3.local&gt;"
+npm start</pre>
+
+  <h2>18.6. Тесты и проверка качества</h2>
+  <pre><span class="c"># Из каталога lab3/server</span>
+npm run lint        <span class="c"># ESLint: src + test</span>
+npm run lint:client <span class="c"># синтаксис client/public/app.js</span>
+npm test            <span class="c"># 32 интеграционных теста</span>
+
+<span class="c"># Всё одной командой</span>
+npm run check</pre>
+  <p>Ожидаемый итог: <code># tests 32</code>, <code># pass 32</code>, <code># fail 0</code>. Линтер и <code>node --check</code> завершаются без ошибок. Тесты не требуют запущенного Docker и используют временную БД.</p>
+
+  <h2>18.7. Проверка API вручную</h2>
+  <p>Пример на PowerShell: вход администратора, получение списка задач и активных сессий. Cookie сохраняется в переменной сессии, access-ключ передаётся в заголовке.</p>
+  <pre><span class="c"># 1. Вход</span>
+$body = @{ email = "admin@example.com"; password = "Admin123!" } | ConvertTo-Json
+$login = Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:3000/api/auth/login" `
+  -ContentType "application/json" -Body $body -SessionVariable web
+
+<span class="c"># 2. Access-ключ и пользователь</span>
+$login.user.email
+$login.user.role
+$token = $login.accessToken
+
+<span class="c"># 3. Защищённый запрос</span>
+$headers = @{ Authorization = "Bearer $token" }
+Invoke-RestMethod -Uri "http://localhost:3000/api/tasks" -Headers $headers
+
+<span class="c"># 4. Все активные сессии (только admin)</span>
+Invoke-RestMethod -Uri "http://localhost:3000/api/sessions" -Headers $headers
+
+<span class="c"># 5. Проверка ошибки problem+json</span>
+try { Invoke-RestMethod -Uri "http://localhost:3000/api/unknown" -Headers $headers }
+catch { $_.ErrorDetails.Message }</pre>
+  <p>Ответ <code>/api/auth/login</code> содержит <code>tokenType: "Bearer"</code>, <code>accessToken</code>, <code>accessExpiresAt</code>, <code>expiresIn</code>, <code>sessionId</code> и объект <code>user</code>. Refresh-cookie браузер/PowerShell сохраняет автоматически; вручную её подставлять не нужно.</p>
+
+  <h3>Проверка ротации refresh</h3>
+  <pre><span class="c"># Повторный вызов refresh с той же cookie-сессией</span>
+Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/auth/refresh" -WebSession $web
+
+<span class="c"># Через 15 минут access истечёт; клиент обновит его автоматически.
+# Ручная проверка: старый access после logout должен дать 401.</span>
+Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/auth/logout" -WebSession $web
+Invoke-RestMethod -Uri "http://localhost:3000/api/auth/me" -Headers $headers</pre>
+
+  <h2>18.8. Смена портов</h2>
+  <p>Порты задаются переменными <code>WEB_PORT</code> и <code>MAILHOG_PORT</code>. При смене порта веб-приложения нужно синхронно изменить <code>APP_ORIGIN</code>, иначе ссылки в письмах и проверка Origin будут указывать на старый адрес.</p>
+  <pre>$env:WEB_PORT="8080"
+$env:MAILHOG_PORT="8026"
+$env:APP_ORIGIN="http://localhost:8080"
+docker compose up -d --build</pre>
+  <p>После этого приложение доступно на <code>http://localhost:8080</code>, MailHog — на <code>http://localhost:8026</code>.</p>
+
+  <h2>18.9. Типовые проблемы</h2>
+  <table class="table-compact">
+    <thead><tr><th style="width:32%">Проблема</th><th>Причина и решение</th></tr></thead>
+    <tbody>
+      <tr><td>Порт 3000 занят</td><td>Остановить старое приложение или задать <code>WEB_PORT=8080</code> и <code>APP_ORIGIN</code>, затем пересобрать.</td></tr>
+      <tr><td>Контейнеры не запускаются</td><td>Проверить, что Docker Desktop работает: <code>docker info</code>. Затем <code>docker compose up -d</code> и <code>docker compose logs</code>.</td></tr>
+      <tr><td>API unhealthy</td><td><code>docker compose logs api</code>. Чаще всего ошибка конфигурации (например, нечисловой <code>PORT</code>) или занятая БД.</td></tr>
+      <tr><td>401 сразу после входа</td><td>Проверить системное время и срок <code>ACCESS_TOKEN_TTL_MS</code>; очистить cookie и войти заново.</td></tr>
+      <tr><td>401 через некоторое время</td><td>Истёк access. Клиент должен обновить его через refresh; если refresh истёк или отозван — нужен повторный вход.</td></tr>
+      <tr><td>429 при входе</td><td>Либо IP-лимит (10/10 мин), либо блокировка аккаунта (5 ошибок / 15 мин). Посмотреть <code>Retry-After</code>; admin может снять блокировку.</td></tr>
+      <tr><td>415 при запросе</td><td>Неверный <code>Content-Type</code>. Для JSON — <code>application/json</code>, для файла — <code>multipart/form-data</code> с полем <code>file</code>.</td></tr>
+      <tr><td>413 при загрузке</td><td>Файл больше 10 МБ. Увеличить <code>MAX_FILE_SIZE</code> или уменьшить файл.</td></tr>
+      <tr><td>Письмо не приходит</td><td>Проверить MailHog на 8025 и <code>SMTP_HOST=mailhog</code>. Без SMTP ссылка будет в логах API.</td></tr>
+      <tr><td>Ссылка восстановления недействительна</td><td>Истекли 30 минут, ключ уже использован или был запрошен новый. Запросить письмо повторно.</td></tr>
+      <tr><td>403 на POST/PATCH</td><td>Origin не совпадает с <code>APP_ORIGIN</code>/хостом. Открывать по <code>localhost:3000</code>, а не по произвольному адресу.</td></tr>
+      <tr><td>Старый интерфейс</td><td><code>Ctrl+Shift+R</code>; проверить <code>app.js?v=4</code> в исходном HTML.</td></tr>
+      <tr><td>Нужно начать с чистых данных</td><td><code>docker compose down -v</code>, затем <code>docker compose up -d --build</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note">
+    <p><strong>ЛР3. Материалы к защите.</strong> Документ составлен по фактическому коду проекта: конфигурация, схема БД, маршруты, middleware, сервисы, клиент, тесты и Docker Compose. Если поведение кода изменится, сверяйте разделы 5–12 с исходниками в <code>lab3/server/src</code>.</p>
+  </div>
+</div>
+
+</body>
+</html>

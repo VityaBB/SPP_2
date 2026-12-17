@@ -282,12 +282,12 @@ function updateTask(req, res, { partial }) {
   res.json(getTask(id));
 }
 
-// PUT /api/tasks/:id — обновление (title обязательно)
+// PUT /api/tasks/:id — обновление
 router.put('/:id', requireJson, (req, res) => {
   updateTask(req, res, { partial: false });
 });
 
-// PATCH /api/tasks/:id — частичное обновление (например, только статус)
+// PATCH /api/tasks/:id — частичное обновление
 router.patch('/:id', requireJson, (req, res) => {
   updateTask(req, res, { partial: true });
 });

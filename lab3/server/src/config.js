@@ -87,7 +87,16 @@ const config = {
     secure: readBool('SMTP_SECURE', false),
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.MAIL_FROM || 'Список задач <no-reply@lab3.local>'
+    from: process.env.MAIL_FROM || 'Список задач <no-reply@lab3.local>',
+    // Необязательная копия каждого письма во второй SMTP-сервер (например, MailHog).
+    mirror: {
+      enabled: readBool('MAIL_MIRROR_ENABLED', false),
+      host: process.env.MAIL_MIRROR_HOST || '',
+      port: readInt('MAIL_MIRROR_PORT', 1025, { min: 1, max: 65535 }),
+      secure: readBool('MAIL_MIRROR_SECURE', false),
+      user: process.env.MAIL_MIRROR_USER || '',
+      pass: process.env.MAIL_MIRROR_PASS || ''
+    }
   }
 };
 
