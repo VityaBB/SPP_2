@@ -4,6 +4,7 @@ services:
     runtime: node
     plan: free
     region: frankfurt
+    rootDir: lab4
     buildCommand: npm install --omit=dev
     startCommand: node server.js
     healthCheckPath: /health
